@@ -1,0 +1,294 @@
+/* ---------- COLORI E FONT (modificali qui) ---------- */
+:root {
+  --sfondo: #f6f7fb;      /* sfondo pagina */
+  --sfondo-chiaro: #ffffff;
+  --scheda: #ffffff;
+  --testo: #0f1b3d;
+  --grigio: #55607d;
+  --linea: #dde2ee;
+  --blu: #2f5bff;
+  --blu-soft: #e8edff;
+  --giallo: #ffd23f;
+  --hero: #0f1b3d;
+
+  --titoli: "Bricolage Grotesque", system-ui, sans-serif;
+  --corpo: "Newsreader", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sfondo: #0b1020;
+    --sfondo-chiaro: #0f162b;
+    --scheda: #151c34;
+    --testo: #eef1fb;
+    --grigio: #a0aac6;
+    --linea: #263050;
+    --blu: #7f9bff;
+    --blu-soft: #1a2447;
+    --hero: #070b18;
+  }
+}
+
+/* ---------- BASE ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  font-family: var(--corpo);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--testo);
+  background: var(--sfondo);
+}
+
+h1, h2, h3 {
+  font-family: var(--titoli);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+}
+
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p  { margin: 0 0 1em; }
+a  { color: inherit; }
+
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- MENU ---------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--sfondo);
+  border-bottom: 1px solid var(--linea);
+}
+
+.menu .wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  font-family: var(--titoli);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--titoli);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.links a { text-decoration: none; color: var(--grigio); }
+.links a:hover { color: var(--blu); }
+
+/* ---------- HERO ---------- */
+.hero {
+  background: var(--hero);
+  color: #ffffff;
+  padding: 70px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 800;
+}
+
+.intro { font-size: 1.25rem; color: #c3cbe6; max-width: 34ch; }
+
+.bottone {
+  display: inline-block;
+  padding: 12px 22px;
+  font-family: var(--titoli);
+  font-weight: 700;
+  text-decoration: none;
+  color: #0f1b3d;
+  background: var(--giallo);
+  border-radius: 999px;
+}
+
+.bottone:hover { background: #ffffff; }
+
+/* Cerchi concentrici: ognuno sta dentro il precedente */
+.anelli { max-width: 420px; width: 100%; margin: 0 auto; }
+
+.anello {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding-top: 5%;
+  font-family: var(--titoli);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.a1 { background: #1b2a5c; width: 100%; }
+.a2 { background: #26397f; width: 76%; }
+.a3 { background: #3a57c9; width: 76%; }
+.a4 { background: var(--giallo); color: #0f1b3d; width: 76%; justify-content: center; padding-top: 0; font-size: 1.1rem; }
+
+/* ---------- SEZIONI ---------- */
+.blocco { padding: 70px 0; }
+.chiaro { background: var(--sfondo-chiaro); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+
+.testo { max-width: 66ch; }
+
+.nota { font-size: 0.9rem; color: var(--grigio); }
+
+.citazione {
+  margin: 28px 0 0;
+  padding-left: 20px;
+  border-left: 5px solid var(--giallo);
+  font-size: 1.3rem;
+  font-style: italic;
+  max-width: 60ch;
+}
+
+/* ---------- SCHEDE ---------- */
+.griglia { display: grid; gap: 18px; margin: 26px 0; }
+.due    { grid-template-columns: repeat(2, 1fr); }
+.tre    { grid-template-columns: repeat(3, 1fr); }
+.quattro { grid-template-columns: repeat(4, 1fr); }
+
+.scheda {
+  background: var(--scheda);
+  border: 1px solid var(--linea);
+  border-top: 4px solid var(--blu);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.scheda p { margin: 0; font-size: 1rem; color: var(--grigio); }
+
+/* ---------- PULSANTI DEI LIVELLI ---------- */
+#livelli { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 12px; }
+
+#livelli button {
+  padding: 10px 18px;
+  font-family: var(--titoli);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--testo);
+  background: var(--scheda);
+  border: 2px solid var(--linea);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#livelli button:hover { border-color: var(--blu); }
+#livelli button.attivo { color: #ffffff; background: var(--blu); border-color: var(--blu); }
+#livelli button:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
+
+#definizione {
+  padding: 16px 18px;
+  background: var(--blu-soft);
+  border-left: 5px solid var(--blu);
+  border-radius: 0 10px 10px 0;
+  max-width: 66ch;
+}
+
+/* ---------- TABELLA ---------- */
+.tabella { overflow-x: auto; margin: 30px 0 0; }
+
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 1rem; background: var(--scheda); border-radius: 10px; }
+th, td { padding: 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+thead th { font-family: var(--titoli); background: var(--blu-soft); }
+tbody th { font-family: var(--titoli); }
+
+/* ---------- BARRE DEL LAVORO ---------- */
+.righe { margin: 20px 0 6px; }
+
+.riga { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+
+.riga-testa {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--titoli);
+}
+
+.riga-testa span { color: var(--blu); font-weight: 700; white-space: nowrap; }
+
+.barra { height: 10px; margin: 10px 0; background: var(--blu-soft); border-radius: 999px; overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--blu); border-radius: 999px; }
+
+.riga p { margin: 0; font-size: 0.95rem; color: var(--grigio); }
+
+/* ---------- ACCORDION ---------- */
+details {
+  margin-bottom: 10px;
+  padding: 14px 18px;
+  background: var(--scheda);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+
+summary { cursor: pointer; font-family: var(--titoli); font-weight: 700; }
+details p { margin: 10px 0 0; color: var(--grigio); }
+
+/* ---------- STORIA ---------- */
+.storia {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0 0 0 24px;
+  border-left: 3px solid var(--blu);
+}
+
+.storia li { position: relative; margin-bottom: 16px; }
+
+.storia li::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 0.5em;
+  width: 13px;
+  height: 13px;
+  background: var(--giallo);
+  border: 2px solid var(--testo);
+  border-radius: 50%;
+}
+
+.storia strong { font-family: var(--titoli); margin-right: 8px; }
+
+/* ---------- FOOTER ---------- */
+footer { padding: 30px 0 50px; color: var(--grigio); font-size: 0.95rem; border-top: 1px solid var(--linea); }
+
+/* ---------- SCHERMI PICCOLI ---------- */
+@media (max-width: 800px) {
+  .hero-grid, .due, .tre { grid-template-columns: 1fr; }
+  .quattro { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 44px 0; }
+  .blocco { padding: 48px 0; }
+}
+
+@media (max-width: 480px) {
+  .quattro { grid-template-columns: 1fr; }
+  .riga-testa { flex-direction: column; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
