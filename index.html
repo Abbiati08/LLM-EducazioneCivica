@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IA, LLM e lavoro: guida di base</title>
+<meta name="claude:search" content="Guida divulgativa in italiano sull’intelligenza artificiale: differenza tra IA e LLM, come funzionano i modelli linguistici, e se l’IA sostituirà il lavoro umano. Ha un diagramma interattivo a cerchi concentrici, una tabella sui tipi di lavoro, limiti, rischi e un glossario. Stile chiaro e pulito, simile a un articolo di approfondimento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --ink:#13203b; --muted:#56627a; --line:#d5deec;
+  --l1:#dfe8f6; --l2:#b9cdec; --l3:#7fa0d8; --l4:#13203b; --l4t:#ffffff; --hl:#f5c04a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1424; --surface:#161e33; --ink:#e8edf8; --muted:#a2adc5; --line:#2a3552;
+    --l1:#1b2745; --l2:#243762; --l3:#3a5ba0; --l4:#f5c04a; --l4t:#13203b; --hl:#f5c04a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#161e33; --ink:#e8edf8; --muted:#a2adc5; --line:#2a3552;
+  --l1:#1b2745; --l2:#243762; --l3:#3a5ba0; --l4:#f5c04a; --l4t:#13203b; --hl:#f5c04a; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Newsreader,Georgia,serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;white-space:nowrap}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+header{padding:56px 0 40px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.lead{font-size:1.2rem;color:var(--muted)}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.diagram{width:100%;max-width:460px;margin:0 auto;display:block}
+.diagram circle{cursor:pointer;stroke:var(--ink);stroke-width:1.2;transition:opacity .2s}
+.diagram circle:hover{opacity:.85}
+.diagram circle:focus-visible{outline:3px solid var(--hl)}
+.diagram text{font:700 15px "Bricolage Grotesque",system-ui,sans-serif;pointer-events:none}
+#info{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px;min-height:7.5em}
+#info h3{margin-bottom:.3em}
+#info p{margin:0;font-size:1rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.box p{font-size:1rem;margin-bottom:.6em}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:1rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .95rem "Bricolage Grotesque",system-ui,sans-serif;background:var(--surface)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--l3)}
+.tl li{margin-bottom:16px;position:relative}
+.tl li::before{content:"";position:absolute;left:-30px;top:.55em;width:11px;height:11px;border-radius:50%;background:var(--hl);border:2px solid var(--ink)}
+.tl b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font:700 1rem "Bricolage Grotesque",system-ui,sans-serif}
+details p{margin:.6em 0 0;font-size:1rem}
+blockquote{margin:24px 0;padding:6px 0 6px 20px;border-left:4px solid var(--hl);font-size:1.3rem;font-style:italic}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.cols{grid-template-columns:1fr}header{padding-top:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#ia">Cos’è l’IA</a><a href="#differenza">IA vs LLM</a><a href="#llm">Come funzionano gli LLM</a><a href="#lavoro">Lavoro</a><a href="#limiti">Limiti e rischi</a><a href="#storia">Storia</a><a href="#glossario">Glossario</a>
+</div></nav>
+
+<header><div class="wrap hero">
+  <div>
+    <h1>IA e LLM: capire la differenza, e cosa cambia per il lavoro</h1>
+    <p class="lead">Si usano come sinonimi, ma non lo sono. Un LLM è <mark>un tipo di intelligenza artificiale</mark>, non l’intelligenza artificiale in sé. Questa guida spiega cosa sono, come funzionano e se sostituiranno le persone al lavoro.</p>
+  </div>
+  <div>
+    <svg class="diagram" viewBox="0 0 400 400" role="group" aria-label="Cerchi concentrici: IA, machine learning, deep learning, LLM. Tocca un cerchio per leggere la definizione.">
+      <circle id="c1" cx="200" cy="200" r="190" fill="var(--l1)" tabindex="0" role="button" aria-label="Intelligenza artificiale"/>
+      <circle id="c2" cx="200" cy="240" r="145" fill="var(--l2)" tabindex="0" role="button" aria-label="Machine learning"/>
+      <circle id="c3" cx="200" cy="280" r="100" fill="var(--l3)" tabindex="0" role="button" aria-label="Deep learning"/>
+      <circle id="c4" cx="200" cy="320" r="55" fill="var(--l4)" tabindex="0" role="button" aria-label="LLM"/>
+      <text x="200" y="45" text-anchor="middle" fill="var(--ink)">Intelligenza artificiale</text>
+      <text x="200" y="130" text-anchor="middle" fill="var(--ink)">Machine learning</text>
+      <text x="200" y="198" text-anchor="middle" fill="var(--l4t)" style="fill:#fff">Deep learning</text>
+      <text x="200" y="325" text-anchor="middle" fill="var(--l4t)">LLM</text>
+    </svg>
+  </div>
+</div>
+<div class="wrap"><div id="info" aria-live="polite"><h3>Tocca un cerchio</h3><p>Ogni cerchio è contenuto in quello più grande: tutti gli LLM sono IA, ma quasi tutta l’IA non è fatta di LLM.</p></div></div>
+</header>
+
+<main>
+<section id="ia"><div class="wrap">
+  <h2>Cos’è l’intelligenza artificiale</h2>
+  <p>L’intelligenza artificiale (IA, o AI in inglese) è il campo dell’informatica che costruisce sistemi capaci di svolgere compiti che di solito richiedono intelligenza umana: riconoscere immagini, capire il linguaggio, pianificare, prendere decisioni, giocare a scacchi.</p>
+  <p>Il termine nasce nel 1956, alla conferenza di Dartmouth, ed è molto più vecchio di ChatGPT. Dentro l’IA ci sono approcci diversi: sistemi basati su regole scritte a mano, algoritmi di ricerca, e soprattutto il <b>machine learning</b>, in cui il sistema impara dagli esempi invece di seguire istruzioni esplicite.</p>
+  <div class="cols">
+    <div class="box"><h3>IA ristretta (narrow)</h3><p>Fa bene un compito specifico: il filtro antispam, il navigatore, il riconoscimento facciale, il consiglio di un film. È tutta l’IA che esiste oggi.</p></div>
+    <div class="box"><h3>IA generale (AGI)</h3><p>Un sistema ipotetico capace di imparare e svolgere qualsiasi compito intellettuale come un umano. Non esiste ancora, e gli esperti non sono d’accordo su quando, o se, arriverà.</p></div>
+  </div>
+</div></section>
+
+<section id="differenza"><div class="wrap">
+  <h2>La differenza tra IA e LLM</h2>
+  <p>“IA” è la categoria generale. “LLM” (Large Language Model, modello linguistico di grandi dimensioni) è un modello specifico, addestrato sul testo, che genera linguaggio.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>IA in generale</th><th>LLM</th></tr></thead>
+    <tbody>
+      <tr><th>Cos’è</th><td>Un campo di ricerca con molte tecniche</td><td>Un tipo di modello di deep learning</td></tr>
+      <tr><th>Cosa fa</th><td>Classifica, prevede, controlla robot, gioca, riconosce immagini</td><td>Legge e scrive testo, risponde, traduce, riassume, scrive codice</td></tr>
+      <tr><th>Esempi</th><td>AlphaFold (proteine), auto a guida autonoma, motori di raccomandazione, riconoscimento vocale</td><td>Claude, GPT, Gemini, Llama</td></tr>
+      <tr><th>Dati</th><td>Immagini, numeri, segnali, video, testo</td><td>Enormi quantità di testo (e sempre più spesso immagini e audio)</td></tr>
+    </tbody>
+  </table></div>
+  <blockquote>Una calcolatrice, un sistema che legge le radiografie e un chatbot sono tutti “IA” o vicini a essa, ma solo l’ultimo è un LLM.</blockquote>
+</div></section>
+
+<section id="llm"><div class="wrap">
+  <h2>Come funzionano gli LLM</h2>
+  <p>Un LLM impara a <b>prevedere il prossimo pezzo di testo</b>. Durante l’addestramento legge enormi quantità di testo e aggiusta miliardi di parametri (numeri interni) finché le sue previsioni diventano accurate. Da questo compito semplice emergono capacità sorprendenti: rispondere a domande, ragionare in più passaggi, scrivere codice.</p>
+  <div class="cols">
+    <div class="box"><h3>Token</h3><p>Il testo è spezzato in piccoli pezzi chiamati token (parole o frammenti di parola). Il modello lavora su questi, non sulle lettere.</p></div>
+    <div class="box"><h3>Transformer</h3><p>L’architettura alla base degli LLM moderni, introdotta nel 2017 nell’articolo “Attention Is All You Need”. Il meccanismo di attenzione permette di pesare quali parti del testo contano di più.</p></div>
+    <div class="box"><h3>Pre-addestramento</h3><p>Fase in cui il modello legge enormi quantità di testo per imparare la lingua e molta conoscenza sul mondo.</p></div>
+    <div class="box"><h3>Rifinitura</h3><p>Fase successiva in cui il modello viene guidato a essere utile e sicuro, anche con il feedback di persone (RLHF) e con regole scritte.</p></div>
+  </div>
+  <p style="margin-top:20px">Oggi molti LLM sono anche <b>multimodali</b> (capiscono immagini e audio), usano <b>strumenti</b> (ricerca web, calcolo, codice) e possono lavorare come <b>agenti</b>, cioè eseguire più passaggi in autonomia per completare un compito.</p>
+</div></section>
+
+<section id="lavoro"><div class="wrap">
+  <h2>L’IA sostituirà il lavoro umano?</h2>
+  <p>È la domanda più discussa, e la risposta onesta è: <mark>cambierà molti lavori, ne sostituirà alcuni compiti, e nessuno sa con precisione quanto e quanto in fretta</mark>. Gli economisti sono divisi. Conviene distinguere <b>lavoro</b> da <b>compiti</b>: la maggior parte dei lavori è un insieme di compiti, e l’IA ne automatizza alcuni, non l’intero mestiere.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tipo di compito</th><th>Esposizione all’IA</th><th>Perché</th></tr></thead>
+    <tbody>
+      <tr><td>Scrivere bozze, riassumere, tradurre, supporto clienti di primo livello</td><td>Alta</td><td>Gli LLM sono già bravi nel testo e il costo è molto basso.</td></tr>
+      <tr><td>Programmazione, analisi di dati, design di base</td><td>Alta, in parte di supporto</td><td>L’IA accelera molto, ma serve chi definisce il problema e controlla il risultato.</td></tr>
+      <tr><td>Medicina, diritto, ingegneria</td><td>Media</td><td>Utile come assistente, ma conta la responsabilità e il giudizio di un professionista.</td></tr>
+      <tr><td>Mestieri manuali e in presenza (idraulico, infermiere, artigiano)</td><td>Più bassa, per ora</td><td>Servono corpo, ambienti imprevedibili e robotica, che è molto più indietro del linguaggio.</td></tr>
+      <tr><td>Relazione, cura, leadership, fiducia</td><td>Bassa</td><td>Contano empatia, responsabilità e il contatto umano.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols" style="margin-top:24px">
+    <div class="box"><h3>Gli argomenti per la sostituzione</h3>
+      <p>Le capacità migliorano in fretta, il costo per svolgere un compito cala, e le aziende hanno un forte incentivo a ridurre i costi. I lavori d’ingresso, spesso fatti di compiti semplici, sono i più a rischio.</p></div>
+    <div class="box"><h3>Gli argomenti per l’affiancamento</h3>
+      <p>Le tecnologie passate (telaio, computer, internet) hanno eliminato mestieri ma ne hanno creati altri. L’IA sbaglia ancora, non si assume responsabilità legali e ha bisogno di persone che la guidino e la verifichino.</p></div>
+  </div>
+  <p style="margin-top:20px">Le questioni aperte sono sociali più che tecniche: chi guadagna dalla produttività in più, come si formano i giovani se i compiti base sono automatizzati, come si sostengono le persone nelle transizioni (formazione, tutele, regole). Sono scelte collettive, non un destino inevitabile.</p>
+  <h3>Come proteggersi e prepararsi</h3>
+  <p>Imparare a usare l’IA nel proprio campo, coltivare le competenze difficili da automatizzare (giudizio, relazione, responsabilità, conoscenza del contesto) e restare aggiornati sono le mosse più concrete.</p>
+</div></section>
+
+<section id="limiti"><div class="wrap">
+  <h2>Limiti, rischi e questioni aperte</h2>
+  <details open><summary>Allucinazioni</summary><p>Gli LLM possono affermare cose false con tono sicuro, perché producono testo plausibile, non verificano i fatti. Per informazioni importanti vanno controllati.</p></details>
+  <details><summary>Bias e discriminazione</summary><p>I modelli imparano da dati umani e possono ereditarne pregiudizi. Nelle selezioni del personale, nel credito o nella giustizia questo è un rischio concreto.</p></details>
+  <details><summary>Privacy e copyright</summary><p>Restano aperti i dibattiti su quali dati si possano usare per l’addestramento e su chi sia l’autore di ciò che l’IA genera. In Europa si applicano il GDPR e l’AI Act.</p></details>
+  <details><summary>Disinformazione e deepfake</summary><p>Testi, voci e video falsi ma credibili sono ormai facili da produrre. Servono verifica delle fonti e, in prospettiva, strumenti di autenticazione dei contenuti.</p></details>
+  <details><summary>Sicurezza e allineamento</summary><p>La ricerca sull’allineamento cerca di far sì che i sistemi potenti facciano ciò che le persone vogliono davvero, restino controllabili e non siano usati per scopi dannosi.</p></details>
+  <details><summary>Energia e ambiente</summary><p>Addestrare e far girare modelli grandi richiede data center e molta energia e acqua. L’efficienza migliora, ma l’uso cresce.</p></details>
+  <details><summary>Cosa gli LLM non sono</summary><p>Non sono motori di ricerca, né database di verità, né persone. Non c’è consenso scientifico su cosa significhi “capire” per un modello, ed è un tema aperto di ricerca e filosofia.</p></details>
+</div></section>
+
+<section id="storia"><div class="wrap">
+  <h2>Una breve storia</h2>
+  <ul class="tl">
+    <li><b>1950</b> Alan Turing propone il “gioco dell’imitazione”, poi detto test di Turing.</li>
+    <li><b>1956</b> Conferenza di Dartmouth: nasce il termine “intelligenza artificiale”.</li>
+    <li><b>1997</b> Deep Blue di IBM batte Garry Kasparov a scacchi.</li>
+    <li><b>2012</b> Il deep learning stupisce nel riconoscimento di immagini (AlexNet).</li>
+    <li><b>2016</b> AlphaGo batte Lee Sedol a Go.</li>
+    <li><b>2017</b> Nasce l’architettura Transformer.</li>
+    <li><b>2020–2022</b> GPT-3 e poi ChatGPT portano gli LLM al grande pubblico.</li>
+    <li><b>Dal 2023</b> Arrivano modelli multimodali, agenti e assistenti per il codice, in uso diffuso nelle aziende.</li>
+  </ul>
+</div></section>
+
+<section id="glossario"><div class="wrap">
+  <h2>Glossario rapido</h2>
+  <div class="cols">
+    <div class="box"><p><b>Prompt</b>: l’istruzione o domanda data al modello.</p><p><b>Parametri</b>: i numeri interni che il modello regola durante l’addestramento.</p><p><b>Finestra di contesto</b>: quanto testo il modello può “tenere a mente” in una conversazione.</p></div>
+    <div class="box"><p><b>Fine-tuning</b>: adattare un modello già addestrato a un compito specifico.</p><p><b>RAG</b>: far cercare al modello documenti esterni prima di rispondere.</p><p><b>Agente</b>: sistema che pianifica e compie più azioni da solo per raggiungere un obiettivo.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Guida divulgativa a scopo informativo. Il campo cambia in fretta: verifica sempre le notizie più recenti su fonti affidabili.</div></footer>
+
+</body>
+<link src="script.js" >
+</html>
