@@ -1,255 +1,229 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IA, LLM e lavoro: guida di base</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<!-- Adatta la pagina agli schermi dei telefoni, notch compreso -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLM, MCP ed etica dell’AI: la guida</title>
+<!-- Descrizione della pagina per la ricerca -->
+<meta name="claude:search" content="Guida web in italiano che spiega come funzionano i modelli linguistici (LLM), il Model Context Protocol (MCP) e i temi etici e normativi dell’intelligenza artificiale. Include una demo interattiva della previsione del token, schede sui rischi etici, la linea del tempo dell’AI Act e una checklist di autovalutazione. Stile editoriale scuro o chiaro, simile a un sito di approfondimento.">
+<!-- Font da Google Fonts: Fraunces (titoli), Inter (testo), JetBrains Mono (etichette) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<!-- Foglio di stile separato: tieni style.css nella stessa cartella -->
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- MENU FISSO: link alle sezioni e pulsante del tema -->
+<header><nav><b>AI in chiaro</b><a href="#llm">LLM</a><a href="#mcp">MCP</a><a href="#etica">Etica</a><a href="#norme">Norme</a><a href="#pratica">In pratica</a><a href="#fonti">Fonti</a><button id="th" aria-label="Cambia tema">◐</button></nav></header>
 
-<nav class="menu">
-  <div class="wrap">
-    <a class="logo" href="#top">IA &amp; LLM</a>
-    <div class="links">
-      <a href="#ia">Cos’è l’IA</a>
-      <a href="#differenza">IA vs LLM</a>
-      <a href="#llm">Gli LLM</a>
-      <a href="#lavoro">Lavoro</a>
-      <a href="#limiti">Limiti</a>
-      <a href="#storia">Storia</a>
-      <a href="#glossario">Glossario</a>
-    </div>
-  </div>
-</nav>
+<!-- PRIMA SCHERMATA: titolo, descrizione, pulsanti e illustrazione animata -->
+<div class="hero"><div class="w hg"><div>
+<span class="mono">Guida · Aggiornata a dicembre 2026</span>
+<h1>Capire gli LLM, MCP e l’<em>etica dell’AI</em></h1>
+<p>Come funzionano i modelli linguistici, come si collegano agli strumenti del mondo reale e come usarli con responsabilità, tra AI Act e legge italiana.</p>
+<div class="chips"><span class="chip">LLM</span><span class="chip">MCP 2026-07-28</span><span class="chip">AI Act</span><span class="chip">Legge 132/2025</span></div>
+<div class="cta"><a class="btn" href="#llm">Inizia da qui</a><a class="btn ghost" href="#etica">Vai all’etica</a></div>
+</div>
+<!-- Illustrazione: orbite attorno a "LLM" -->
+<svg class="orbit" viewBox="0 0 400 400" role="img" aria-label="Orbite attorno a un modello linguistico"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F7B"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+<circle cx="200" cy="200" r="190" fill="url(#og)" fill-opacity=".12"/>
+<g class="spin"><circle cx="200" cy="200" r="150" fill="none" stroke="var(--mint)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 10"/><circle cx="200" cy="200" r="104" fill="none" stroke="var(--amber)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 10"/><circle cx="350" cy="200" r="11" fill="var(--amber)"/><circle cx="94" cy="94" r="9" fill="var(--mint)"/><circle cx="200" cy="304" r="9" fill="var(--violet)"/></g>
+<circle cx="200" cy="200" r="64" fill="url(#og)"/><text x="200" y="213" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="36" fill="#fff">LLM</text>
+<g font-family="Inter,sans-serif" font-weight="600" font-size="17" text-anchor="middle" fill="var(--fg)"><rect x="14" y="52" width="96" height="36" rx="18" fill="var(--card)" stroke="var(--line)"/><text x="62" y="76">token</text><rect x="290" y="70" width="96" height="36" rx="18" fill="var(--card)" stroke="var(--line)"/><text x="338" y="94">MCP</text><rect x="292" y="316" width="96" height="36" rx="18" fill="var(--card)" stroke="var(--line)"/><text x="340" y="340">etica</text><rect x="12" y="320" width="96" height="36" rx="18" fill="var(--card)" stroke="var(--line)"/><text x="60" y="344">agenti</text></g></svg>
+</div></div>
+<!-- FASCIA DEI NUMERI CHIAVE -->
+<div class="band"><div class="w bg4"><div><div class="stat">400M</div><p>download mensili degli SDK MCP</p></div><div><div class="stat">2.000+</div><p>casi di contenuti AI inventati nei tribunali</p></div><div><div class="stat">950 TWh</div><p>consumo dei data center previsto al 2030</p></div><div><div class="stat" style="font-size:36px;padding:5px 0">10 ott 2025</div><p>entra in vigore la legge italiana sull’AI</p></div></div></div>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>L’IA non è un LLM. Un LLM è un tipo di IA.</h1>
-      <p class="intro">Le due parole si usano come sinonimi, ma non lo sono. Qui trovi cosa sono, come funzionano e cosa cambia per il lavoro.</p>
-      <a class="bottone" href="#differenza">Scopri la differenza</a>
-    </div>
+<!-- SEZIONE 01: come funzionano gli LLM -->
+<section id="llm"><div class="w">
+<span class="mono">01 · Come funzionano gli LLM</span>
+<h2>Un predittore di <em>token</em>, enorme e addestrato</h2>
+<p class="lead">Un LLM non legge parole ma frammenti di testo chiamati token. Dal semplice compito di prevedere il token successivo, su una scala gigantesca, emergono capacità linguistiche e di ragionamento sorprendenti.</p>
+<div class="grid">
+<div class="card"><div class="n">01</div><h3>Token ed embedding</h3><p>Il testo viene spezzato in token, ciascuno con un numero e poi un vettore: punti vicini hanno significati simili.</p></div>
+<div class="card"><div class="n">02</div><h3>Transformer e attenzione</h3><p>La self-attention pesa quanto ogni token conta per tutti gli altri nella finestra di contesto.</p></div>
+<div class="card"><div class="n">03</div><h3>Pre-training</h3><p>Il modello legge enormi quantità di testo e corregge miliardi di parametri per sbagliare meno la previsione.</p></div>
+<div class="card"><div class="n">04</div><h3>Allineamento</h3><p>Fine-tuning, RLHF, DPO e RLVR trasformano un completatore di testo in un assistente.</p></div>
+</div>
 
-    <!-- Cerchi concentrici fatti solo con il CSS -->
-    <div class="anelli" aria-hidden="true">
-      <div class="anello a1"><span>Intelligenza artificiale</span>
-        <div class="anello a2"><span>Machine learning</span>
-          <div class="anello a3"><span>Deep learning</span>
-            <div class="anello a4"><span>LLM</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
+<!-- Demo interattiva: probabilità del prossimo token. Barre e frase sono generate dallo script in fondo -->
+<div class="card demo" id="demo">
+<span class="mono">Prova tu · previsione del prossimo token</span>
+<div class="s">Il gatto dorme sul <span id="out">…</span></div>
+<div id="bars"></div>
+<div class="ctl"><label>Temperatura <b id="tv">1.0</b> <input id="temp" type="range" min="0.2" max="2" step="0.1" value="1"></label><button id="go" class="on">Scegli il prossimo token</button></div>
+<p style="color:var(--mute);font-size:15px;margin:12px 0 0">A temperatura bassa vince quasi sempre il token più probabile; a temperatura alta anche le opzioni improbabili hanno spazio. I valori qui sono illustrativi.</p>
+</div>
 
-<main>
+<h3 style="font-size:30px;margin:48px 0 12px">Cosa ne consegue</h3>
+<div class="grid">
+<div class="card"><h3>Allucinazioni</h3><p>Produce testo plausibile, anche falso. Non è un database né un motore di ricerca.</p></div>
+<div class="card"><h3>Compiacenza</h3><p>L’addestramento sulle preferenze umane può spingerlo a dare ragione a chi scrive.</p></div>
+<div class="card"><h3>Scatola nera</h3><p>L’interpretabilità progredisce, ma manca una teoria completa di ciò che accade dentro.</p></div>
+</div>
+<div style="margin-top:28px">
+<details><summary>Che cos’è la RAG?</summary><p>Retrieval-Augmented Generation: si recuperano documenti affidabili e li si mette nel contesto, così il modello risponde a partire da fonti verificabili.</p></details>
+<details><summary>Che cos’è la finestra di contesto?</summary><p>Il numero massimo di token che il modello può considerare insieme: prompt, documenti e risposta. È cresciuta molto negli ultimi anni.</p></details>
+<details><summary>RLHF, DPO, RLVR: che differenza c’è?</summary><p>RLHF usa il feedback umano sulle risposte migliori; DPO ottimizza direttamente le preferenze; RLVR usa ricompense verificabili, per esempio un problema matematico con risposta controllabile.</p></details>
+<details><summary>Dal chatbot all’agente</summary><p>Collegando un LLM a strumenti e dandogli un obiettivo, si ottiene un agente che pianifica e agisce. È qui che entra in gioco MCP.</p></details>
+</div>
+</div></section>
 
-  <section class="blocco" id="ia">
-    <div class="wrap">
-      <h2>Cos’è l’intelligenza artificiale</h2>
-      <p class="testo">L’intelligenza artificiale (IA, o AI in inglese) è il campo dell’informatica che costruisce sistemi capaci di svolgere compiti che di solito richiedono intelligenza umana: riconoscere immagini, capire il linguaggio, pianificare, prendere decisioni, giocare a scacchi.</p>
-      <p class="testo">Il termine nasce nel 1956, alla conferenza di Dartmouth, ed è molto più vecchio di ChatGPT. Dentro l’IA ci sono approcci diversi: sistemi basati su regole scritte a mano, algoritmi di ricerca e soprattutto il machine learning, in cui il sistema impara dagli esempi invece di seguire istruzioni esplicite.</p>
-      <div class="griglia due">
-        <div class="scheda">
-          <h3>IA ristretta</h3>
-          <p>Fa bene un compito specifico: il filtro antispam, il navigatore, il riconoscimento facciale, il consiglio di un film. È tutta l’IA che esiste oggi.</p>
-        </div>
-        <div class="scheda">
-          <h3>IA generale (AGI)</h3>
-          <p>Un sistema ipotetico capace di imparare e svolgere qualsiasi compito intellettuale come un umano. Non esiste ancora, e gli esperti non sono d’accordo su quando, o se, arriverà.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- SEZIONE 02: Model Context Protocol -->
+<section id="mcp"><div class="w">
+<span class="mono">02 · Model Context Protocol</span>
+<h2>MCP, la <em>porta USB-C</em> dell’AI</h2>
+<div class="two">
+<div>
+<p class="lead" style="margin-bottom:18px">Prima di MCP ogni integrazione era su misura. Ora un client con un LLM parla con qualunque server MCP, che espone tre cose:</p>
+<p><b>Tool</b>, azioni invocabili. <b>Resources</b>, dati da leggere. <b>Prompt</b>, istruzioni riutilizzabili.</p>
+<p style="color:var(--mute);margin-top:14px">Nato in Anthropic a novembre 2024, dal 9 dicembre 2025 è governato dalla Linux Foundation tramite l’Agentic AI Foundation (AAIF).</p>
+</div>
+<!-- Schema: MCP al centro, collegato a sei strumenti -->
+<svg viewBox="0 0 640 440" role="img" aria-label="MCP al centro, collegato a calendario, database, file, email, codice e CRM">
+<g stroke="var(--mint)" stroke-opacity=".5" stroke-width="3"><line x1="320" y1="220" x2="550" y2="220"/><line x1="320" y1="220" x2="435" y2="350"/><line x1="320" y1="220" x2="205" y2="350"/><line x1="320" y1="220" x2="90" y2="220"/><line x1="320" y1="220" x2="205" y2="90"/><line x1="320" y1="220" x2="435" y2="90"/></g>
+<circle cx="320" cy="220" r="96" fill="var(--mint)" fill-opacity=".14"/><circle cx="320" cy="220" r="60" fill="var(--mint)"/>
+<text x="320" y="230" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="32" fill="var(--bg)">MCP</text>
+<g font-family="Inter,sans-serif" font-weight="600" font-size="20" text-anchor="middle" fill="var(--fg)">
+<rect x="480" y="200" width="140" height="40" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="2"/><text x="550" y="227">Calendario</text>
+<rect x="365" y="330" width="140" height="40" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="2"/><text x="435" y="357">Database</text>
+<rect x="135" y="330" width="140" height="40" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="2"/><text x="205" y="357">File</text>
+<rect x="20" y="200" width="140" height="40" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="2"/><text x="90" y="227">Email</text>
+<rect x="135" y="70" width="140" height="40" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="2"/><text x="205" y="97">Codice</text>
+<rect x="365" y="70" width="140" height="40" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="2"/><text x="435" y="97">CRM</text></g>
+</svg>
+</div>
+<div class="grid" style="margin-top:36px">
+<div class="card"><div class="stat">400M</div><p>download mensili degli SDK MCP, secondo Anthropic</p></div>
+<div class="card"><div class="stat">950+</div><p>server nella directory dei connettori di Claude</p></div>
+<div class="card"><div class="stat" style="font-size:34px">2026-07-28</div><p>ultima specifica stabile, con nucleo stateless</p></div>
+</div>
+<h3 style="font-size:30px;margin:44px 0 14px">L’evoluzione della specifica</h3>
+<div class="tw"><table><tr><th>Revisione</th><th>Novità</th></tr>
+<tr><td>2025-06-18</td><td>I server MCP diventano resource server OAuth 2.1, con metadati di protezione delle risorse.</td></tr>
+<tr><td>2025-11-25</td><td>Linee guida di sicurezza, OAuth Client Credentials e autorizzazione gestita dall’impresa.</td></tr>
+<tr><td>2026-07-28</td><td>Nucleo stateless adatto a serverless ed edge, framework di estensioni (MCP Apps, Tasks) e autenticazione rafforzata.</td></tr></table></div>
+<p style="color:var(--mute);font-size:15px;margin-top:10px">Prossime revisioni previste: 30 marzo e 28 settembre 2027. Alcune estensioni risultano ancora in beta secondo fonti terze: verifica la documentazione ufficiale.</p>
+<h3 style="font-size:30px;margin:44px 0 14px">Sicurezza: dal testo sbagliato all’azione sbagliata</h3>
+<div class="grid">
+<div class="card"><h3>Prompt injection</h3><p>Istruzioni nascoste in un documento o in una risposta di tool possono dirottare l’agente.</p></div>
+<div class="card"><h3>Tool poisoning</h3><p>Descrizioni manipolate inducono il modello a usare gli strumenti in modo dannoso.</p></div>
+<div class="card"><h3>Permessi eccessivi</h3><p>Più privilegi del necessario amplificano ogni errore o abuso.</p></div>
+<div class="card"><h3>Buone pratiche</h3><p>Minimo privilegio, conferma umana per azioni sensibili, server fidati, audit e gateway con policy.</p></div>
+</div>
+</div></section>
 
-  <section class="blocco chiaro" id="differenza">
-    <div class="wrap">
-      <h2>La differenza tra IA e LLM</h2>
-      <p class="testo">“IA” è la categoria generale. “LLM” (Large Language Model, modello linguistico di grandi dimensioni) è un modello specifico, addestrato sul testo, che genera linguaggio. Ogni livello è contenuto in quello precedente: scegline uno.</p>
+<!-- SEZIONE 03: etica. Pulsanti e pannello vengono riempiti dallo script -->
+<section id="etica"><div class="w">
+<span class="mono">03 · Etica e sensibilizzazione</span>
+<h2>Otto temi da <em>non ignorare</em></h2>
+<p class="lead">L’etica non è un accessorio: ogni tema ha conseguenze concrete, ormai anche giuridiche. Scegli una scheda.</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="card panel" id="panel" aria-live="polite"></div>
+</div></section>
 
-      <div id="livelli">
-        <button type="button" data-livello="ia">IA</button>
-        <button type="button" data-livello="ml">Machine learning</button>
-        <button type="button" data-livello="dl">Deep learning</button>
-        <button type="button" data-livello="llm">LLM</button>
-      </div>
-      <p id="definizione" aria-live="polite">Scegli un livello per leggere la definizione.</p>
+<!-- SEZIONE 04: AI Act e legge italiana (linea del tempo e riquadro) -->
+<section id="norme"><div class="w">
+<span class="mono">04 · Il quadro normativo</span>
+<h2>AI Act europeo e <em>legge italiana</em></h2>
+<p class="lead">Il Digital Omnibus sull’AI, Regolamento (UE) 2026/1744, è in vigore dal 27 luglio 2026 e ha spostato alcune scadenze senza cambiare l’impianto basato sul rischio. Rinvio non significa pausa.</p>
+<div class="two" style="align-items:start">
+<ul class="tl">
+<li class="done"><b>2 febbraio 2025</b><span>Divieti di pratiche inaccettabili e alfabetizzazione sull’AI.</span></li>
+<li class="done"><b>2 agosto 2025</b><span>Obblighi per i fornitori di modelli di uso generale (GPAI).</span></li>
+<li class="done"><b>2 dicembre 2026</b><span>Fine del periodo transitorio per la marcatura dei contenuti sintetici e due nuovi divieti.</span></li>
+<li><b>2 dicembre 2027</b><span>Sistemi ad alto rischio dell’Allegato III: lavoro, istruzione, credito, forze dell’ordine.</span></li>
+<li><b>2 agosto 2028</b><span>Alto rischio nei prodotti regolati (Allegato I).</span></li>
+</ul>
+<div class="card"><span class="mono">Legge 132/2025 · dal 10 ottobre 2025</span>
+<h3 style="font-size:28px;margin:10px 0">La prima legge quadro nazionale in Europa</h3>
+<p>Principi di centralità della persona, trasparenza e sicurezza.</p>
+<p style="margin-top:8px">AgID e ACN come autorità di vigilanza, con Banca d’Italia, CONSOB e IVASS nei rispettivi settori.</p>
+<p style="margin-top:8px">Art. 4: minori. Art. 11: informativa ai lavoratori. Art. 13: i professionisti dichiarano l’uso dell’AI al cliente. Nuovo reato di deepfake illecito.</p>
+<p style="margin-top:8px;font-size:14px">Contenuto informativo, non consulenza legale.</p></div>
+</div>
+</div></section>
 
-      <div class="tabella">
-        <table>
-          <thead>
-            <tr><th></th><th>IA in generale</th><th>LLM</th></tr>
-          </thead>
-          <tbody>
-            <tr><th>Cos’è</th><td>Un campo di ricerca con molte tecniche</td><td>Un tipo di modello di deep learning</td></tr>
-            <tr><th>Cosa fa</th><td>Classifica, prevede, controlla robot, gioca, riconosce immagini</td><td>Legge e scrive testo, risponde, traduce, riassume, scrive codice</td></tr>
-            <tr><th>Esempi</th><td>AlphaFold, auto a guida autonoma, motori di raccomandazione, riconoscimento vocale</td><td>Claude, GPT, Gemini, Llama</td></tr>
-            <tr><th>Dati</th><td>Immagini, numeri, segnali, video, testo</td><td>Enormi quantità di testo, e sempre più spesso immagini e audio</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="citazione">Una calcolatrice, un sistema che legge le radiografie e un chatbot sono tutti IA o vicini a essa, ma solo il chatbot è un LLM.</p>
-    </div>
-  </section>
+<!-- SEZIONE 05: decalogo come checklist, riempita dallo script -->
+<section id="pratica"><div class="w">
+<span class="mono">05 · In pratica</span>
+<h2>Il decalogo dell’<em>uso consapevole</em></h2>
+<p class="lead">Spunta ciò che già fai. Il punteggio resta solo su questa pagina.</p>
+<div class="chk" id="chk"></div>
+<div class="prog"><i id="pb"></i></div><p id="pt" style="color:var(--mute);margin:0">0 su 10</p>
+</div></section>
 
-  <section class="blocco" id="llm">
-    <div class="wrap">
-      <h2>Come funzionano gli LLM</h2>
-      <p class="testo">Un LLM impara a prevedere il prossimo pezzo di testo. Durante l’addestramento legge enormi quantità di testo e aggiusta miliardi di parametri (numeri interni) finché le sue previsioni diventano accurate. Da questo compito semplice emergono capacità sorprendenti: rispondere a domande, ragionare in più passaggi, scrivere codice.</p>
-      <div class="griglia quattro">
-        <div class="scheda">
-          <h3>Token</h3>
-          <p>Il testo è spezzato in piccoli pezzi (parole o frammenti di parola). Il modello lavora su questi, non sulle lettere.</p>
-        </div>
-        <div class="scheda">
-          <h3>Transformer</h3>
-          <p>L’architettura alla base degli LLM moderni, introdotta nel 2017 nell’articolo “Attention Is All You Need”. L’attenzione pesa quali parti del testo contano di più.</p>
-        </div>
-        <div class="scheda">
-          <h3>Pre-addestramento</h3>
-          <p>Il modello legge enormi quantità di testo per imparare la lingua e molta conoscenza sul mondo.</p>
-        </div>
-        <div class="scheda">
-          <h3>Rifinitura</h3>
-          <p>Il modello viene guidato a essere utile e sicuro, anche con il feedback di persone (RLHF) e con regole scritte.</p>
-        </div>
-      </div>
-      <p class="testo">Oggi molti LLM sono anche multimodali (capiscono immagini e audio), usano strumenti (ricerca web, calcolo, codice) e possono lavorare come agenti, cioè eseguire più passaggi in autonomia per completare un compito.</p>
-    </div>
-  </section>
+<!-- SEZIONE 06: fonti e limiti della ricerca -->
+<section id="fonti"><div class="w">
+<span class="mono">06 · Fonti e limiti</span>
+<h2>Da dove arrivano le informazioni</h2>
+<ul style="padding-left:20px">
+<li>MCP: blog e changelog Anthropic su MCP 2026-07-28; Microsoft MCP Azure Security Guide; Linux Foundation (AAIF, 9 dicembre 2025); Cloud Security Alliance.</li>
+<li>LLM: TechTarget, arXiv 2602.00426, Manning, Understanding AI.</li>
+<li>AI Act e Digital Omnibus: Parlamento europeo, Orrick, Cooley, Legal 500, Commissione europea.</li>
+<li>Legge 132/2025: Normattiva, Senato, Il Sole 24 Ore, Bird &amp; Bird, CMS.</li>
+<li>Allucinazioni in tribunale: American Bar Association, Norton Rose Fulbright. Energia: IEA.</li>
+</ul>
+<p>Il settore cambia in fretta: ricontrolla specifiche e scadenze sulle fonti ufficiali. Le cifre su casi giudiziari sono prevalentemente statunitensi, e le spiegazioni tecniche semplificano molti dettagli.</p>
+</div></section>
+<!-- PIÈ DI PAGINA -->
+<footer><div class="w">Guida divulgativa a cura di Claude · Dati aggiornati al 14 dicembre 2026</div></footer>
 
-  <section class="blocco chiaro" id="lavoro">
-    <div class="wrap">
-      <h2>L’IA sostituirà il lavoro umano?</h2>
-      <p class="testo">La risposta onesta è che cambierà molti lavori, ne sostituirà alcuni compiti, e nessuno sa con precisione quanto e quanto in fretta. Gli economisti sono divisi. Conviene distinguere lavoro da compiti: la maggior parte dei lavori è un insieme di compiti, e l’IA ne automatizza alcuni, non l’intero mestiere.</p>
-
-      <h3>Quanto sono esposti i compiti (indicativo)</h3>
-      <div class="righe">
-        <div class="riga">
-          <div class="riga-testa"><strong>Scrivere bozze, riassumere, tradurre, supporto clienti di primo livello</strong><span>Alta</span></div>
-          <div class="barra"><i style="width: 90%"></i></div>
-          <p>Gli LLM sono già bravi nel testo e il costo è molto basso.</p>
-        </div>
-        <div class="riga">
-          <div class="riga-testa"><strong>Programmazione, analisi di dati, design di base</strong><span>Alta, in parte di supporto</span></div>
-          <div class="barra"><i style="width: 75%"></i></div>
-          <p>L’IA accelera molto, ma serve chi definisce il problema e controlla il risultato.</p>
-        </div>
-        <div class="riga">
-          <div class="riga-testa"><strong>Medicina, diritto, ingegneria</strong><span>Media</span></div>
-          <div class="barra"><i style="width: 55%"></i></div>
-          <p>Utile come assistente, ma contano la responsabilità e il giudizio di un professionista.</p>
-        </div>
-        <div class="riga">
-          <div class="riga-testa"><strong>Mestieri manuali e in presenza</strong><span>Più bassa, per ora</span></div>
-          <div class="barra"><i style="width: 30%"></i></div>
-          <p>Servono corpo e ambienti imprevedibili: la robotica è molto più indietro del linguaggio.</p>
-        </div>
-        <div class="riga">
-          <div class="riga-testa"><strong>Relazione, cura, leadership, fiducia</strong><span>Bassa</span></div>
-          <div class="barra"><i style="width: 15%"></i></div>
-          <p>Contano empatia, responsabilità e contatto umano.</p>
-        </div>
-      </div>
-      <p class="nota">Le barre sono solo una guida visiva, non una misura precisa.</p>
-
-      <div class="griglia due">
-        <div class="scheda">
-          <h3>Gli argomenti per la sostituzione</h3>
-          <p>Le capacità migliorano in fretta, il costo per svolgere un compito cala e le aziende hanno un forte incentivo a ridurre i costi. I lavori d’ingresso, spesso fatti di compiti semplici, sono i più a rischio.</p>
-        </div>
-        <div class="scheda">
-          <h3>Gli argomenti per l’affiancamento</h3>
-          <p>Le tecnologie passate (telaio, computer, internet) hanno eliminato mestieri ma ne hanno creati altri. L’IA sbaglia ancora, non si assume responsabilità legali e ha bisogno di persone che la guidino e la verifichino.</p>
-        </div>
-        <div class="scheda">
-          <h3>Le questioni aperte</h3>
-          <p>Sono sociali più che tecniche: chi guadagna dalla produttività in più, come si formano i giovani se i compiti base sono automatizzati, come si sostengono le persone nelle transizioni. Sono scelte collettive, non un destino inevitabile.</p>
-        </div>
-        <div class="scheda">
-          <h3>Come prepararsi</h3>
-          <p>Imparare a usare l’IA nel proprio campo, coltivare le competenze difficili da automatizzare (giudizio, relazione, responsabilità, conoscenza del contesto) e restare aggiornati sono le mosse più concrete.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blocco" id="limiti">
-    <div class="wrap">
-      <h2>Limiti, rischi e questioni aperte</h2>
-      <details open>
-        <summary>Allucinazioni</summary>
-        <p>Gli LLM possono affermare cose false con tono sicuro, perché producono testo plausibile e non verificano i fatti. Per informazioni importanti vanno controllati.</p>
-      </details>
-      <details>
-        <summary>Bias e discriminazione</summary>
-        <p>I modelli imparano da dati umani e possono ereditarne i pregiudizi. Nelle selezioni del personale, nel credito o nella giustizia questo è un rischio concreto.</p>
-      </details>
-      <details>
-        <summary>Privacy e copyright</summary>
-        <p>Restano aperti i dibattiti su quali dati si possano usare per l’addestramento e su chi sia l’autore di ciò che l’IA genera. In Europa si applicano il GDPR e l’AI Act.</p>
-      </details>
-      <details>
-        <summary>Disinformazione e deepfake</summary>
-        <p>Testi, voci e video falsi ma credibili sono ormai facili da produrre. Servono verifica delle fonti e, in prospettiva, strumenti di autenticazione dei contenuti.</p>
-      </details>
-      <details>
-        <summary>Sicurezza e allineamento</summary>
-        <p>La ricerca sull’allineamento cerca di far sì che i sistemi potenti facciano ciò che le persone vogliono davvero, restino controllabili e non siano usati per scopi dannosi.</p>
-      </details>
-      <details>
-        <summary>Energia e ambiente</summary>
-        <p>Addestrare e far girare modelli grandi richiede data center, molta energia e acqua. L’efficienza migliora, ma l’uso cresce.</p>
-      </details>
-      <details>
-        <summary>Cosa gli LLM non sono</summary>
-        <p>Non sono motori di ricerca, né database di verità, né persone. Non c’è consenso scientifico su cosa significhi “capire” per un modello: è un tema aperto di ricerca e filosofia.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="blocco chiaro" id="storia">
-    <div class="wrap">
-      <h2>Una breve storia</h2>
-      <ol class="storia">
-        <li><strong>1950</strong> Alan Turing propone il “gioco dell’imitazione”, poi detto test di Turing.</li>
-        <li><strong>1956</strong> Conferenza di Dartmouth: nasce il termine “intelligenza artificiale”.</li>
-        <li><strong>1997</strong> Deep Blue di IBM batte Garry Kasparov a scacchi.</li>
-        <li><strong>2012</strong> Il deep learning stupisce nel riconoscimento di immagini (AlexNet).</li>
-        <li><strong>2016</strong> AlphaGo batte Lee Sedol a Go.</li>
-        <li><strong>2017</strong> Nasce l’architettura Transformer.</li>
-        <li><strong>2020–2022</strong> GPT-3 e poi ChatGPT portano gli LLM al grande pubblico.</li>
-        <li><strong>Dal 2023</strong> Arrivano modelli multimodali, agenti e assistenti per il codice, in uso diffuso nelle aziende.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="blocco" id="glossario">
-    <div class="wrap">
-      <h2>Glossario rapido</h2>
-      <div class="griglia tre">
-        <div class="scheda"><h3>Prompt</h3><p>L’istruzione o la domanda data al modello.</p></div>
-        <div class="scheda"><h3>Parametri</h3><p>I numeri interni che il modello regola durante l’addestramento.</p></div>
-        <div class="scheda"><h3>Finestra di contesto</h3><p>Quanto testo il modello può tenere a mente in una conversazione.</p></div>
-        <div class="scheda"><h3>Fine-tuning</h3><p>Adattare un modello già addestrato a un compito specifico.</p></div>
-        <div class="scheda"><h3>RAG</h3><p>Far cercare al modello documenti esterni prima di rispondere.</p></div>
-        <div class="scheda"><h3>Agente</h3><p>Sistema che pianifica e compie più azioni da solo per raggiungere un obiettivo.</p></div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>Guida divulgativa a scopo informativo. Il campo cambia in fretta: verifica sempre le notizie più recenti su fonti affidabili.</p>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+<script>
+(function(){
+// Demo token: parole candidate (W) e punteggi grezzi (L) per completare "Il gatto dorme sul…"
+var W=["divano","letto","tetto","pavimento","frigorifero"],L=[3,2.4,1.6,1.2,-0.5];
+// Softmax con temperatura: trasforma i punteggi in probabilità. Temperatura bassa = più deterministico
+function pr(t){var e=L.map(function(x){return Math.exp(x/t)}),s=e.reduce(function(a,b){return a+b},0);return e.map(function(x){return x/s})}
+// Disegna le barre delle probabilità e aggiorna il valore mostrato della temperatura
+function draw(){var t=parseFloat(document.getElementById("temp").value);document.getElementById("tv").textContent=t.toFixed(1);var p=pr(t);
+document.getElementById("bars").innerHTML=W.map(function(w,i){return '<div class="bar"><span>'+w+'</span><i style="width:'+(p[i]*100).toFixed(1)+'%"></i><span>'+Math.round(p[i]*100)+'%</span></div>'}).join("")}
+// Ridisegna le barre quando si muove lo slider
+document.getElementById("temp").addEventListener("input",draw);
+// Estrae a caso un token secondo le probabilità e lo mostra nella frase
+document.getElementById("go").addEventListener("click",function(){var p=pr(parseFloat(document.getElementById("temp").value)),r=Math.random(),a=0,k=0;for(var i=0;i<p.length;i++){a+=p[i];if(r<=a){k=i;break}}document.getElementById("out").textContent=W[k]});
+draw();
+// Contenuti delle otto schede dell'etica: [titolo, frase chiave, spiegazione]
+var T=[["Allucinazioni","I modelli possono inventare fatti, citazioni e fonti con grande sicurezza.","Il database curato da Damien Charlotin registra, a settembre 2026, oltre 2.000 casi nel mondo di materiale fabbricato dall’AI in atti giudiziari, e più di 220 nel solo primo trimestre 2026 nei tribunali federali statunitensi. Seguono multe, atti annullati e segnalazioni agli ordini professionali. Chi firma o usa un contenuto ne risponde, anche se l’ha scritto una macchina."],
+["Bias","I modelli imparano da dati umani e ne ereditano stereotipi e squilibri.","Quando l’AI entra in selezione del personale, credito, istruzione o sanità, un pregiudizio può diventare discriminazione su larga scala. Per questo l’AI Act classifica questi usi come ad alto rischio."],
+["Privacy","Ciò che inserisci in un prompt può contenere dati personali o segreti aziendali.","Servono attenzione alle impostazioni di riservatezza del servizio, minimizzazione dei dati e una base giuridica adeguata (GDPR). La legge italiana richiede un trattamento lecito, corretto e trasparente dei dati con i sistemi di AI."],
+["Copyright","I modelli sono addestrati su corpora enormi, spesso protetti da diritto d’autore.","Dal 2 agosto 2025 l’AI Act impone ai fornitori di modelli di uso generale documentazione tecnica, una policy sul copyright e un riepilogo dei contenuti usati per l’addestramento. Un Codice di condotta volontario aiuta a dimostrare la conformità. Da utente: rispetta fonti e licenze."],
+["Deepfake","Testi, voci, immagini e video sintetici abbassano il costo dell’inganno.","L’AI Act prevede obblighi di trasparenza sui contenuti generati (art. 50). In Italia la diffusione illecita di deepfake è reato, punito con la reclusione da uno a cinque anni. Verifica sempre la fonte prima di condividere."],
+["Ambiente","L’AI consuma energia, soprattutto nei data center.","Secondo l’IEA i data center assorbivano circa l’1,5% dell’elettricità mondiale nel 2025 (circa 485 TWh), con una crescita del 17% in un anno; quelli per l’AI sono cresciuti del 50%. Le proiezioni indicano circa 950 TWh nel 2030. Il consumo per singola richiesta è calato, ma crescono gli usi più energivori, e l’impatto è soprattutto locale (reti elettriche, acqua)."],
+["Lavoro e minori","Due ambiti in cui la legge italiana è già specifica.","Lavoro: il datore deve informare i lavoratori sull’uso di AI che incide sul rapporto, e nasce un Osservatorio presso il Ministero del Lavoro. L’AI Act vieta l’inferenza delle emozioni sul luogo di lavoro, salvo eccezioni. Minori: sotto i 14 anni serve il consenso dei genitori; tra 14 e 18 anni il minore può consentire se le informazioni sono chiare (art. 4), con dubbi aperti sulla verifica dell’età. Attenzione anche alla dipendenza da chatbot sempre compiacenti."],
+["Responsabilità","L’AI è uno strumento: la decisione resta umana.","È il principio antropocentrico comune ad AI Act e legge italiana. Più un agente ha accesso a strumenti reali, più conta definire chi autorizza, chi controlla e chi risponde."]];
+// Mostra la scheda scelta e segna come attivo il suo pulsante
+var tb=document.getElementById("tabs"),pn=document.getElementById("panel");
+function show(i){Array.prototype.forEach.call(tb.children,function(b,j){b.className="tab"+(i===j?" on":"");b.setAttribute("aria-selected",i===j)});pn.innerHTML="<h3>"+T[i][0]+"</h3><p><b>"+T[i][1]+"</b></p><p>"+T[i][2]+"</p>"}
+// Crea un pulsante per ogni scheda e mostra la prima
+T.forEach(function(t,i){var b=document.createElement("button");b.textContent=t[0];b.setAttribute("role","tab");b.addEventListener("click",function(){show(i)});tb.appendChild(b)});show(0);
+// Voci della checklist
+var C=["Verifico fatti, numeri, citazioni e riferimenti normativi.","Non inserisco dati sensibili senza sapere come vengono trattati.","Dichiaro l’uso dell’AI quando è rilevante.","Mi assumo la responsabilità dell’output che uso.","Mi chiedo chi potrebbe essere svantaggiato da una decisione assistita.","Rispetto copyright e licenze.","Diffido dei contenuti sintetici finché non verifico la fonte.","Con agenti e MCP applico il minimo privilegio.","Scelgo modello e lunghezza adatti al compito.","Coltivo la mia alfabetizzazione sull’AI."];
+// Crea una casella per ogni voce
+var ck=document.getElementById("chk");
+C.forEach(function(c){var l=document.createElement("label");l.innerHTML='<input type="checkbox"><span>'+c+'</span>';l.firstChild.addEventListener("change",up);ck.appendChild(l)});
+// Aggiorna barra e contatore in base alle voci spuntate
+function up(){var n=ck.querySelectorAll("input:checked").length;document.getElementById("pb").style.width=n*10+"%";document.getElementById("pt").textContent=n+" su 10"+(n===10?": ottimo, ora condividi la guida":"")}
+})();
+</script>
+<script>
+// Seconda parte: tema, animazioni allo scroll
+(function(){
+var d=document.documentElement;
+// Segnala al CSS che JavaScript funziona (gli elementi .rv partono nascosti)
+d.classList.add("js");
+// Pulsante del tema: alterna chiaro e scuro scrivendo data-theme sul tag html (non viene salvato)
+document.getElementById("th").addEventListener("click",function(){var dk=window.matchMedia("(prefers-color-scheme: dark)").matches,c=d.getAttribute("data-theme")||(dk?"dark":"light");d.setAttribute("data-theme",c==="dark"?"light":"dark")});
+try{
+// Elementi che compaiono con dissolvenza quando entrano nello schermo
+var els=document.querySelectorAll(".card,.tw,.tl li,details,.chk label,.lead,.bg4>div");
+els.forEach(function(e){e.classList.add("rv")});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+els.forEach(function(e){io.observe(e)})
+}catch(x){
+// Se il browser non supporta l'osservatore, tutto resta visibile
+d.classList.remove("js")}
+})();
+</script>
 </body>
 </html>
