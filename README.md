@@ -7,11 +7,11 @@ I contenuti sono aggiornati al 14 dicembre 2026.
 ## Cosa contiene
 
 - **Prima schermata e numeri chiave**: introduzione con illustrazione animata e una fascia con quattro cifre di riferimento.
-- **01 · Come funzionano gli LLM**: token, transformer e attenzione, pre-training e allineamento. Include una demo interattiva della previsione del token successivo, con slider della temperatura, i limiti dei modelli (allucinazioni, compiacenza, scatola nera) e una FAQ su RAG, finestra di contesto, RLHF/DPO/RLVR e agenti.
+- **01 · Come funzionano gli LLM**: token, transformer e attenzione, pre-training e allineamento. Include una semplice demo che sceglie una possibile parola, i limiti dei modelli (allucinazioni, compiacenza, scatola nera) e una FAQ su RAG, finestra di contesto, RLHF/DPO/RLVR e agenti.
 - **02 · MCP**: schema del protocollo, numeri di adozione, evoluzione della specifica (fino alla revisione 2026-07-28) e rischi di sicurezza con le buone pratiche.
-- **03 · Etica**: otto schede selezionabili (allucinazioni, bias, privacy, copyright, deepfake, ambiente, lavoro e minori, responsabilità).
+- **03 · Etica**: otto schede espandibili (allucinazioni, bias, privacy, copyright, deepfake, ambiente, lavoro e minori, responsabilità).
 - **04 · Norme**: linea del tempo dell'AI Act con il Digital Omnibus e riquadro sulla legge italiana 132/2025.
-- **05 · In pratica**: decalogo sotto forma di checklist con barra di avanzamento.
+- **05 · In pratica**: decalogo sotto forma di checklist.
 - **06 · Fonti e limiti** della ricerca.
 
 ## Struttura del progetto
@@ -52,19 +52,18 @@ Funziona allo stesso modo anche su Netlify, Vercel o Cloudflare Pages.
 
 ## Tecnologie
 
-- HTML5, CSS3 e JavaScript vanilla, senza framework né dipendenze.
+- HTML5, CSS3 e una piccola funzione JavaScript per la demo dei token.
 - Font da Google Fonts: *Fraunces* (titoli), *Inter* (testo) e *JetBrains Mono* (etichette). Senza connessione il sito usa i font di sistema.
 - Illustrazione dell'orbita e schema MCP realizzati in SVG.
-- Tema chiaro e scuro automatico tramite `prefers-color-scheme`, con un pulsante (◐) nel menu per cambiarlo. La scelta non viene salvata.
+- Tema chiaro e scuro automatico tramite `prefers-color-scheme`.
 - Layout responsive, controlli nativi (pulsanti, caselle, `details`) utilizzabili da tastiera e rispetto di `prefers-reduced-motion`.
 
 ## Personalizzazione
 
 - **Colori**: sono variabili CSS in cima a `style.css` (`:root`). I valori del tema scuro compaiono due volte: nel blocco `@media (prefers-color-scheme: dark)` e in `:root[data-theme="dark"]`, e vanno aggiornati entrambi.
 - **Testi**: si trovano nel markup di `index.html`, sezione per sezione.
-- **Schede dell'etica**: sono nell'array `T` nello script in fondo a `index.html`.
-- **Checklist**: le voci sono nell'array `C`, nello stesso script.
-- **Demo dei token**: le parole candidate e i loro punteggi sono negli array `W` e `L`.
+- **Schede dell'etica e checklist**: testi direttamente nel markup di `index.html`.
+- **Demo dei token**: le parole candidate sono nell'array `parolePossibili` nello script in fondo a `index.html`.
 
 ## Note sui contenuti
 

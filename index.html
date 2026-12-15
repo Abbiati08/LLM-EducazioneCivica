@@ -11,10 +11,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
 <!-- Foglio di stile separato: tieni style.css nella stessa cartella -->
 <link rel="stylesheet" href="style.css">
+<script>
+  (() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  })();
+</script>
 </head>
 <body>
-<!-- MENU FISSO: link alle sezioni e pulsante del tema -->
-<header><nav><b>AI in chiaro</b><a href="#llm">LLM</a><a href="#mcp">MCP</a><a href="#etica">Etica</a><a href="#norme">Norme</a><a href="#pratica">In pratica</a><a href="#fonti">Fonti</a><button id="th" aria-label="Cambia tema">◐</button></nav></header>
+<!-- Menu con i link alle sezioni -->
+<header><nav><b>AI in chiaro</b><a href="#llm">LLM</a><a href="#mcp">MCP</a><a href="#etica">Etica</a><a href="#norme">Norme</a><a href="#pratica">In pratica</a><a href="#fonti">Fonti</a><button id="theme-toggle" type="button" aria-label="Attiva tema scuro" title="Cambia tema">☾</button></nav></header>
 
 <!-- PRIMA SCHERMATA: titolo, descrizione, pulsanti e illustrazione animata -->
 <div class="hero"><div class="w hg"><div>
@@ -46,13 +54,12 @@
 <div class="card"><div class="n">04</div><h3>Allineamento</h3><p>Fine-tuning, RLHF, DPO e RLVR trasformano un completatore di testo in un assistente.</p></div>
 </div>
 
-<!-- Demo interattiva: probabilità del prossimo token. Barre e frase sono generate dallo script in fondo -->
+<!-- Demo semplice: il pulsante sceglie una possibile parola -->
 <div class="card demo" id="demo">
 <span class="mono">Prova tu · previsione del prossimo token</span>
-<div class="s">Il gatto dorme sul <span id="out">…</span></div>
-<div id="bars"></div>
-<div class="ctl"><label>Temperatura <b id="tv">1.0</b> <input id="temp" type="range" min="0.2" max="2" step="0.1" value="1"></label><button id="go" class="on">Scegli il prossimo token</button></div>
-<p style="color:var(--mute);font-size:15px;margin:12px 0 0">A temperatura bassa vince quasi sempre il token più probabile; a temperatura alta anche le opzioni improbabili hanno spazio. I valori qui sono illustrativi.</p>
+<div class="s">Il gatto dorme sul <span id="out" aria-live="polite">…</span></div>
+<div class="ctl"><button id="scegli-token">Scegli una parola</button></div>
+<p>Un modello assegna probabilità diverse alle parole possibili; questa demo ne sceglie una a caso.</p>
 </div>
 
 <h3 style="font-size:30px;margin:48px 0 12px">Cosa ne consegue</h3>
@@ -113,27 +120,35 @@
 </div>
 </div></section>
 
-<!-- SEZIONE 03: etica. Pulsanti e pannello vengono riempiti dallo script -->
+<!-- SEZIONE 03: temi etici consultabili senza JavaScript -->
 <section id="etica"><div class="w">
 <span class="mono">03 · Etica e sensibilizzazione</span>
 <h2>Otto temi da <em>non ignorare</em></h2>
 <p class="lead">L’etica non è un accessorio: ogni tema ha conseguenze concrete, ormai anche giuridiche. Scegli una scheda.</p>
-<div class="tabs" id="tabs" role="tablist"></div>
-<div class="card panel" id="panel" aria-live="polite"></div>
+<details><summary>Allucinazioni</summary><p><b>I modelli possono inventare fatti, citazioni e fonti con grande sicurezza.</b></p><p>Il database curato da Damien Charlotin registra, a settembre 2026, oltre 2.000 casi nel mondo di materiale fabbricato dall’AI in atti giudiziari, e più di 220 nel solo primo trimestre 2026 nei tribunali federali statunitensi. Seguono multe, atti annullati e segnalazioni agli ordini professionali. Chi firma o usa un contenuto ne risponde, anche se l’ha scritto una macchina.</p></details>
+<details><summary>Bias</summary><p><b>I modelli imparano da dati umani e ne ereditano stereotipi e squilibri.</b></p><p>Quando l’AI entra in selezione del personale, credito, istruzione o sanità, un pregiudizio può diventare discriminazione su larga scala. Per questo l’AI Act classifica questi usi come ad alto rischio.</p></details>
+<details><summary>Privacy</summary><p><b>Ciò che inserisci in un prompt può contenere dati personali o segreti aziendali.</b></p><p>Servono attenzione alle impostazioni di riservatezza del servizio, minimizzazione dei dati e una base giuridica adeguata (GDPR). La legge italiana richiede un trattamento lecito, corretto e trasparente dei dati con i sistemi di AI.</p></details>
+<details><summary>Copyright</summary><p><b>I modelli sono addestrati su corpora enormi, spesso protetti da diritto d’autore.</b></p><p>Dal 2 agosto 2025 l’AI Act impone ai fornitori di modelli di uso generale documentazione tecnica, una policy sul copyright e un riepilogo dei contenuti usati per l’addestramento. Un Codice di condotta volontario aiuta a dimostrare la conformità. Da utente: rispetta fonti e licenze.</p></details>
+<details><summary>Deepfake</summary><p><b>Testi, voci, immagini e video sintetici abbassano il costo dell’inganno.</b></p><p>L’AI Act prevede obblighi di trasparenza sui contenuti generati (art. 50). In Italia la diffusione illecita di deepfake è reato, punito con la reclusione da uno a cinque anni. Verifica sempre la fonte prima di condividere.</p></details>
+<details><summary>Ambiente</summary><p><b>L’AI consuma energia, soprattutto nei data center.</b></p><p>Secondo l’IEA i data center assorbivano circa l’1,5% dell’elettricità mondiale nel 2025 (circa 485 TWh), con una crescita del 17% in un anno; quelli per l’AI sono cresciuti del 50%. Le proiezioni indicano circa 950 TWh nel 2030. Il consumo per singola richiesta è calato, ma crescono gli usi più energivori, e l’impatto è soprattutto locale (reti elettriche, acqua).</p></details>
+<details><summary>Lavoro e minori</summary><p><b>Due ambiti in cui la legge italiana è già specifica.</b></p><p>Lavoro: il datore deve informare i lavoratori sull’uso di AI che incide sul rapporto, e nasce un Osservatorio presso il Ministero del Lavoro. L’AI Act vieta l’inferenza delle emozioni sul luogo di lavoro, salvo eccezioni. Minori: sotto i 14 anni serve il consenso dei genitori; tra 14 e 18 anni il minore può consentire se le informazioni sono chiare (art. 4), con dubbi aperti sulla verifica dell’età. Attenzione anche alla dipendenza da chatbot sempre compiacenti.</p></details>
+<details><summary>Responsabilità</summary><p><b>L’AI è uno strumento: la decisione resta umana.</b></p><p>È il principio antropocentrico comune ad AI Act e legge italiana. Più un agente ha accesso a strumenti reali, più conta definire chi autorizza, chi controlla e chi risponde.</p></details>
 </div></section>
 
 <!-- SEZIONE 04: AI Act e legge italiana (linea del tempo e riquadro) -->
 <section id="norme"><div class="w">
-<span class="mono">04 · Il quadro normativo</span>
-<h2>AI Act europeo e <em>legge italiana</em></h2>
-<p class="lead">Il Digital Omnibus sull’AI, Regolamento (UE) 2026/1744, è in vigore dal 27 luglio 2026 e ha spostato alcune scadenze senza cambiare l’impianto basato sul rischio. Rinvio non significa pausa.</p>
+<span class="mono">04 · Quando diventano obbligatorie le regole</span>
+<h2>Dalle norme europee alla <em>legge italiana</em></h2>
+<p class="lead">Qui distinguiamo i termini dell’AI Act europeo dall’applicazione della Legge 132/2025 in Italia. Le scadenze indicano da quando sistemi, fornitori e utenti devono rispettare obblighi sempre più specifici.</p>
+<p class="normative-note"><b>Come leggere la linea del tempo:</b> la prima riga riguarda chi usa o sviluppa sistemi vietati o ad alto rischio; le ultime righe riguardano gli obblighi che si applicano progressivamente alle diverse categorie di sistemi.</p>
 <div class="two" style="align-items:start">
 <ul class="tl">
-<li class="done"><b>2 febbraio 2025</b><span>Divieti di pratiche inaccettabili e alfabetizzazione sull’AI.</span></li>
-<li class="done"><b>2 agosto 2025</b><span>Obblighi per i fornitori di modelli di uso generale (GPAI).</span></li>
-<li class="done"><b>2 dicembre 2026</b><span>Fine del periodo transitorio per la marcatura dei contenuti sintetici e due nuovi divieti.</span></li>
-<li><b>2 dicembre 2027</b><span>Sistemi ad alto rischio dell’Allegato III: lavoro, istruzione, credito, forze dell’ordine.</span></li>
-<li><b>2 agosto 2028</b><span>Alto rischio nei prodotti regolati (Allegato I).</span></li>
+<li class="done"><b>2 febbraio 2025 · divieti e formazione</b><span>Entra in vigore il divieto delle pratiche considerate inaccettabili e nasce l’obbligo di alfabetizzazione sull’AI per imprese e organizzazioni.</span></li>
+<li class="done"><b>2 agosto 2025 · modelli di uso generale</b><span>Entrano in applicazione gli obblighi per chi sviluppa o distribuisce grandi modelli linguistici e altri GPAI, inclusa la trasparenza sull’addestramento.</span></li>
+<li class="done"><b>27 luglio 2026 · adeguamento europeo</b><span>Entra in vigore il Digital Omnibus sull’AI, Regolamento (UE) 2026/1744, che ha aggiornato e spostato alcune scadenze senza eliminare gli obblighi.</span></li>
+<li class="done"><b>2 dicembre 2026 · contenuti sintetici</b><span>Termina il periodo transitorio per la marcatura dei contenuti generati dall’AI e per i nuovi divieti previsti dalla normativa aggiornata.</span></li>
+<li><b>2 dicembre 2027 · alto rischio, Allegato III</b><span>Si applicano gli obblighi ai sistemi ad alto impatto usati in ambiti come lavoro, istruzione, credito e forze dell’ordine.</span></li>
+<li><b>2 agosto 2028 · prodotti regolati, Allegato I</b><span>Si applicano gli obblighi ai sistemi ad alto rischio incorporati in prodotti già soggetti a una rigorosa normativa europea.</span></li>
 </ul>
 <div class="card"><span class="mono">Legge 132/2025 · dal 10 ottobre 2025</span>
 <h3 style="font-size:28px;margin:10px 0">La prima legge quadro nazionale in Europa</h3>
@@ -144,13 +159,23 @@
 </div>
 </div></section>
 
-<!-- SEZIONE 05: decalogo come checklist, riempita dallo script -->
+<!-- SEZIONE 05: decalogo come checklist -->
 <section id="pratica"><div class="w">
 <span class="mono">05 · In pratica</span>
 <h2>Il decalogo dell’<em>uso consapevole</em></h2>
-<p class="lead">Spunta ciò che già fai. Il punteggio resta solo su questa pagina.</p>
-<div class="chk" id="chk"></div>
-<div class="prog"><i id="pb"></i></div><p id="pt" style="color:var(--mute);margin:0">0 su 10</p>
+<p class="lead">Spunta ciò che già fai.</p>
+<div class="chk">
+<label><input type="checkbox"><span>Verifico fatti, numeri, citazioni e riferimenti normativi.</span></label>
+<label><input type="checkbox"><span>Non inserisco dati sensibili senza sapere come vengono trattati.</span></label>
+<label><input type="checkbox"><span>Dichiaro l’uso dell’AI quando è rilevante.</span></label>
+<label><input type="checkbox"><span>Mi assumo la responsabilità dell’output che uso.</span></label>
+<label><input type="checkbox"><span>Mi chiedo chi potrebbe essere svantaggiato da una decisione assistita.</span></label>
+<label><input type="checkbox"><span>Rispetto copyright e licenze.</span></label>
+<label><input type="checkbox"><span>Diffido dei contenuti sintetici finché non verifico la fonte.</span></label>
+<label><input type="checkbox"><span>Con agenti e MCP applico il minimo privilegio.</span></label>
+<label><input type="checkbox"><span>Scelgo modello e lunghezza adatti al compito.</span></label>
+<label><input type="checkbox"><span>Coltivo la mia alfabetizzazione sull’AI.</span></label>
+</div>
 </div></section>
 
 <!-- SEZIONE 06: fonti e limiti della ricerca -->
@@ -167,63 +192,37 @@
 <p>Il settore cambia in fretta: ricontrolla specifiche e scadenze sulle fonti ufficiali. Le cifre su casi giudiziari sono prevalentemente statunitensi, e le spiegazioni tecniche semplificano molti dettagli.</p>
 </div></section>
 <!-- PIÈ DI PAGINA -->
-<footer><div class="w">Guida divulgativa a cura di Claude · Dati aggiornati al 14 dicembre 2026</div></footer>
+<footer><div class="w">Realizzato da Abbiati Andrea & Poli Federico &copy;</div></footer>
 
 <script>
-(function(){
-// Demo token: parole candidate (W) e punteggi grezzi (L) per completare "Il gatto dorme sul…"
-var W=["divano","letto","tetto","pavimento","frigorifero"],L=[3,2.4,1.6,1.2,-0.5];
-// Softmax con temperatura: trasforma i punteggi in probabilità. Temperatura bassa = più deterministico
-function pr(t){var e=L.map(function(x){return Math.exp(x/t)}),s=e.reduce(function(a,b){return a+b},0);return e.map(function(x){return x/s})}
-// Disegna le barre delle probabilità e aggiorna il valore mostrato della temperatura
-function draw(){var t=parseFloat(document.getElementById("temp").value);document.getElementById("tv").textContent=t.toFixed(1);var p=pr(t);
-document.getElementById("bars").innerHTML=W.map(function(w,i){return '<div class="bar"><span>'+w+'</span><i style="width:'+(p[i]*100).toFixed(1)+'%"></i><span>'+Math.round(p[i]*100)+'%</span></div>'}).join("")}
-// Ridisegna le barre quando si muove lo slider
-document.getElementById("temp").addEventListener("input",draw);
-// Estrae a caso un token secondo le probabilità e lo mostra nella frase
-document.getElementById("go").addEventListener("click",function(){var p=pr(parseFloat(document.getElementById("temp").value)),r=Math.random(),a=0,k=0;for(var i=0;i<p.length;i++){a+=p[i];if(r<=a){k=i;break}}document.getElementById("out").textContent=W[k]});
-draw();
-// Contenuti delle otto schede dell'etica: [titolo, frase chiave, spiegazione]
-var T=[["Allucinazioni","I modelli possono inventare fatti, citazioni e fonti con grande sicurezza.","Il database curato da Damien Charlotin registra, a settembre 2026, oltre 2.000 casi nel mondo di materiale fabbricato dall’AI in atti giudiziari, e più di 220 nel solo primo trimestre 2026 nei tribunali federali statunitensi. Seguono multe, atti annullati e segnalazioni agli ordini professionali. Chi firma o usa un contenuto ne risponde, anche se l’ha scritto una macchina."],
-["Bias","I modelli imparano da dati umani e ne ereditano stereotipi e squilibri.","Quando l’AI entra in selezione del personale, credito, istruzione o sanità, un pregiudizio può diventare discriminazione su larga scala. Per questo l’AI Act classifica questi usi come ad alto rischio."],
-["Privacy","Ciò che inserisci in un prompt può contenere dati personali o segreti aziendali.","Servono attenzione alle impostazioni di riservatezza del servizio, minimizzazione dei dati e una base giuridica adeguata (GDPR). La legge italiana richiede un trattamento lecito, corretto e trasparente dei dati con i sistemi di AI."],
-["Copyright","I modelli sono addestrati su corpora enormi, spesso protetti da diritto d’autore.","Dal 2 agosto 2025 l’AI Act impone ai fornitori di modelli di uso generale documentazione tecnica, una policy sul copyright e un riepilogo dei contenuti usati per l’addestramento. Un Codice di condotta volontario aiuta a dimostrare la conformità. Da utente: rispetta fonti e licenze."],
-["Deepfake","Testi, voci, immagini e video sintetici abbassano il costo dell’inganno.","L’AI Act prevede obblighi di trasparenza sui contenuti generati (art. 50). In Italia la diffusione illecita di deepfake è reato, punito con la reclusione da uno a cinque anni. Verifica sempre la fonte prima di condividere."],
-["Ambiente","L’AI consuma energia, soprattutto nei data center.","Secondo l’IEA i data center assorbivano circa l’1,5% dell’elettricità mondiale nel 2025 (circa 485 TWh), con una crescita del 17% in un anno; quelli per l’AI sono cresciuti del 50%. Le proiezioni indicano circa 950 TWh nel 2030. Il consumo per singola richiesta è calato, ma crescono gli usi più energivori, e l’impatto è soprattutto locale (reti elettriche, acqua)."],
-["Lavoro e minori","Due ambiti in cui la legge italiana è già specifica.","Lavoro: il datore deve informare i lavoratori sull’uso di AI che incide sul rapporto, e nasce un Osservatorio presso il Ministero del Lavoro. L’AI Act vieta l’inferenza delle emozioni sul luogo di lavoro, salvo eccezioni. Minori: sotto i 14 anni serve il consenso dei genitori; tra 14 e 18 anni il minore può consentire se le informazioni sono chiare (art. 4), con dubbi aperti sulla verifica dell’età. Attenzione anche alla dipendenza da chatbot sempre compiacenti."],
-["Responsabilità","L’AI è uno strumento: la decisione resta umana.","È il principio antropocentrico comune ad AI Act e legge italiana. Più un agente ha accesso a strumenti reali, più conta definire chi autorizza, chi controlla e chi risponde."]];
-// Mostra la scheda scelta e segna come attivo il suo pulsante
-var tb=document.getElementById("tabs"),pn=document.getElementById("panel");
-function show(i){Array.prototype.forEach.call(tb.children,function(b,j){b.className="tab"+(i===j?" on":"");b.setAttribute("aria-selected",i===j)});pn.innerHTML="<h3>"+T[i][0]+"</h3><p><b>"+T[i][1]+"</b></p><p>"+T[i][2]+"</p>"}
-// Crea un pulsante per ogni scheda e mostra la prima
-T.forEach(function(t,i){var b=document.createElement("button");b.textContent=t[0];b.setAttribute("role","tab");b.addEventListener("click",function(){show(i)});tb.appendChild(b)});show(0);
-// Voci della checklist
-var C=["Verifico fatti, numeri, citazioni e riferimenti normativi.","Non inserisco dati sensibili senza sapere come vengono trattati.","Dichiaro l’uso dell’AI quando è rilevante.","Mi assumo la responsabilità dell’output che uso.","Mi chiedo chi potrebbe essere svantaggiato da una decisione assistita.","Rispetto copyright e licenze.","Diffido dei contenuti sintetici finché non verifico la fonte.","Con agenti e MCP applico il minimo privilegio.","Scelgo modello e lunghezza adatti al compito.","Coltivo la mia alfabetizzazione sull’AI."];
-// Crea una casella per ogni voce
-var ck=document.getElementById("chk");
-C.forEach(function(c){var l=document.createElement("label");l.innerHTML='<input type="checkbox"><span>'+c+'</span>';l.firstChild.addEventListener("change",up);ck.appendChild(l)});
-// Aggiorna barra e contatore in base alle voci spuntate
-function up(){var n=ck.querySelectorAll("input:checked").length;document.getElementById("pb").style.width=n*10+"%";document.getElementById("pt").textContent=n+" su 10"+(n===10?": ottimo, ora condividi la guida":"")}
-})();
-</script>
-<script>
-// Seconda parte: tema, animazioni allo scroll
-(function(){
-var d=document.documentElement;
-// Segnala al CSS che JavaScript funziona (gli elementi .rv partono nascosti)
-d.classList.add("js");
-// Pulsante del tema: alterna chiaro e scuro scrivendo data-theme sul tag html (non viene salvato)
-document.getElementById("th").addEventListener("click",function(){var dk=window.matchMedia("(prefers-color-scheme: dark)").matches,c=d.getAttribute("data-theme")||(dk?"dark":"light");d.setAttribute("data-theme",c==="dark"?"light":"dark")});
-try{
-// Elementi che compaiono con dissolvenza quando entrano nello schermo
-var els=document.querySelectorAll(".card,.tw,.tl li,details,.chk label,.lead,.bg4>div");
-els.forEach(function(e){e.classList.add("rv")});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
-els.forEach(function(e){io.observe(e)})
-}catch(x){
-// Se il browser non supporta l'osservatore, tutto resta visibile
-d.classList.remove("js")}
-})();
+const parolePossibili = ["divano", "letto", "tetto", "pavimento", "frigorifero"];
+
+function scegliToken() {
+  const indiceParola = Math.floor(Math.random() * parolePossibili.length);
+  document.getElementById("out").textContent = parolePossibili[indiceParola];
+}
+
+document.getElementById("scegli-token").addEventListener("click", scegliToken);
+
+const themeToggle = document.getElementById("theme-toggle");
+
+function aggiornaTema(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === "dark";
+  themeToggle.textContent = isDark ? "☀" : "☾";
+  themeToggle.setAttribute("aria-label", isDark ? "Attiva tema chiaro" : "Attiva tema scuro");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.title = isDark ? "Passa al tema chiaro" : "Passa al tema scuro";
+  localStorage.setItem("theme", theme);
+}
+
+const temaIniziale = document.documentElement.dataset.theme ||
+  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+aggiornaTema(temaIniziale);
+
+themeToggle.addEventListener("click", () => {
+  aggiornaTema(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
 </script>
 </body>
 </html>
