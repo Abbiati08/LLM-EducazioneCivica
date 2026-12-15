@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<<<<<<< Updated upstream
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IA, LLM e lavoro: guida di base</title>
@@ -9,6 +10,30 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+=======
+<meta charset="utf-8">
+<!-- Adatta la pagina agli schermi dei telefoni, notch compreso -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLM, MCP ed etica dell’AI: la guida</title>
+<!-- Descrizione della pagina per la ricerca -->
+<meta name="claude:search" content="Guida web in italiano che spiega come funzionano i modelli linguistici (LLM), il Model Context Protocol (MCP) e i temi etici e normativi dell’intelligenza artificiale. Include una demo interattiva della previsione del token, schede sui rischi etici, la linea del tempo dell’AI Act e una checklist di autovalutazione. Stile editoriale scuro o chiaro, simile a un sito di approfondimento.">
+<!-- Font da Google Fonts: Fraunces (titoli), Inter (testo), JetBrains Mono (etichette) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<!-- Foglio di stile separato: tieni style.css nella stessa cartella -->
+<link rel="stylesheet" href="style.css">
+<script>
+  (() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  })();
+</script>
+</head>
+<body>
+<!-- Menu con i link alle sezioni -->
+<header><nav><b>AI in chiaro</b><a href="#llm">LLM</a><a href="#mcp">MCP</a><a href="#etica">Etica</a><a href="#norme">Norme</a><a href="#pratica">In pratica</a><a href="#fonti">Fonti</a><button id="theme-toggle" type="button" aria-label="Attiva tema scuro" title="Cambia tema">☾</button></nav></header>
+>>>>>>> Stashed changes
 
 <nav class="menu">
   <div class="wrap">
@@ -33,6 +58,7 @@
       <a class="bottone" href="#differenza">Scopri la differenza</a>
     </div>
 
+<<<<<<< Updated upstream
     <!-- Cerchi concentrici fatti solo con il CSS -->
     <div class="anelli" aria-hidden="true">
       <div class="anello a1"><span>Intelligenza artificiale</span>
@@ -45,6 +71,15 @@
     </div>
   </div>
 </header>
+=======
+<!-- Demo semplice: il pulsante sceglie una possibile parola -->
+<div class="card demo" id="demo">
+<span class="mono">Prova tu · previsione del prossimo token</span>
+<div class="s">Il gatto dorme sul <span id="out" aria-live="polite">…</span></div>
+<div class="ctl"><button id="scegli-token">Scegli una parola</button></div>
+<p>Un modello assegna probabilità diverse alle parole possibili; questa demo ne sceglie una a caso.</p>
+</div>
+>>>>>>> Stashed changes
 
 <main>
 
@@ -66,6 +101,7 @@
     </div>
   </section>
 
+<<<<<<< Updated upstream
   <section class="blocco chiaro" id="differenza">
     <div class="wrap">
       <h2>La differenza tra IA e LLM</h2>
@@ -251,5 +287,111 @@
 </footer>
 
 <script src="script.js"></script>
+=======
+<!-- SEZIONE 03: temi etici consultabili senza JavaScript -->
+<section id="etica"><div class="w">
+<span class="mono">03 · Etica e sensibilizzazione</span>
+<h2>Otto temi da <em>non ignorare</em></h2>
+<p class="lead">L’etica non è un accessorio: ogni tema ha conseguenze concrete, ormai anche giuridiche. Scegli una scheda.</p>
+<details><summary>Allucinazioni</summary><p><b>I modelli possono inventare fatti, citazioni e fonti con grande sicurezza.</b></p><p>Il database curato da Damien Charlotin registra, a settembre 2026, oltre 2.000 casi nel mondo di materiale fabbricato dall’AI in atti giudiziari, e più di 220 nel solo primo trimestre 2026 nei tribunali federali statunitensi. Seguono multe, atti annullati e segnalazioni agli ordini professionali. Chi firma o usa un contenuto ne risponde, anche se l’ha scritto una macchina.</p></details>
+<details><summary>Bias</summary><p><b>I modelli imparano da dati umani e ne ereditano stereotipi e squilibri.</b></p><p>Quando l’AI entra in selezione del personale, credito, istruzione o sanità, un pregiudizio può diventare discriminazione su larga scala. Per questo l’AI Act classifica questi usi come ad alto rischio.</p></details>
+<details><summary>Privacy</summary><p><b>Ciò che inserisci in un prompt può contenere dati personali o segreti aziendali.</b></p><p>Servono attenzione alle impostazioni di riservatezza del servizio, minimizzazione dei dati e una base giuridica adeguata (GDPR). La legge italiana richiede un trattamento lecito, corretto e trasparente dei dati con i sistemi di AI.</p></details>
+<details><summary>Copyright</summary><p><b>I modelli sono addestrati su corpora enormi, spesso protetti da diritto d’autore.</b></p><p>Dal 2 agosto 2025 l’AI Act impone ai fornitori di modelli di uso generale documentazione tecnica, una policy sul copyright e un riepilogo dei contenuti usati per l’addestramento. Un Codice di condotta volontario aiuta a dimostrare la conformità. Da utente: rispetta fonti e licenze.</p></details>
+<details><summary>Deepfake</summary><p><b>Testi, voci, immagini e video sintetici abbassano il costo dell’inganno.</b></p><p>L’AI Act prevede obblighi di trasparenza sui contenuti generati (art. 50). In Italia la diffusione illecita di deepfake è reato, punito con la reclusione da uno a cinque anni. Verifica sempre la fonte prima di condividere.</p></details>
+<details><summary>Ambiente</summary><p><b>L’AI consuma energia, soprattutto nei data center.</b></p><p>Secondo l’IEA i data center assorbivano circa l’1,5% dell’elettricità mondiale nel 2025 (circa 485 TWh), con una crescita del 17% in un anno; quelli per l’AI sono cresciuti del 50%. Le proiezioni indicano circa 950 TWh nel 2030. Il consumo per singola richiesta è calato, ma crescono gli usi più energivori, e l’impatto è soprattutto locale (reti elettriche, acqua).</p></details>
+<details><summary>Lavoro e minori</summary><p><b>Due ambiti in cui la legge italiana è già specifica.</b></p><p>Lavoro: il datore deve informare i lavoratori sull’uso di AI che incide sul rapporto, e nasce un Osservatorio presso il Ministero del Lavoro. L’AI Act vieta l’inferenza delle emozioni sul luogo di lavoro, salvo eccezioni. Minori: sotto i 14 anni serve il consenso dei genitori; tra 14 e 18 anni il minore può consentire se le informazioni sono chiare (art. 4), con dubbi aperti sulla verifica dell’età. Attenzione anche alla dipendenza da chatbot sempre compiacenti.</p></details>
+<details><summary>Responsabilità</summary><p><b>L’AI è uno strumento: la decisione resta umana.</b></p><p>È il principio antropocentrico comune ad AI Act e legge italiana. Più un agente ha accesso a strumenti reali, più conta definire chi autorizza, chi controlla e chi risponde.</p></details>
+</div></section>
+
+<!-- SEZIONE 04: AI Act e legge italiana (linea del tempo e riquadro) -->
+<section id="norme"><div class="w">
+<span class="mono">04 · Quando diventano obbligatorie le regole</span>
+<h2>Dalle norme europee alla <em>legge italiana</em></h2>
+<p class="lead">Qui distinguiamo i termini dell’AI Act europeo dall’applicazione della Legge 132/2025 in Italia. Le scadenze indicano da quando sistemi, fornitori e utenti devono rispettare obblighi sempre più specifici.</p>
+<p class="normative-note"><b>Come leggere la linea del tempo:</b> la prima riga riguarda chi usa o sviluppa sistemi vietati o ad alto rischio; le ultime righe riguardano gli obblighi che si applicano progressivamente alle diverse categorie di sistemi.</p>
+<div class="two" style="align-items:start">
+<ul class="tl">
+<li class="done"><b>2 febbraio 2025 · divieti e formazione</b><span>Entra in vigore il divieto delle pratiche considerate inaccettabili e nasce l’obbligo di alfabetizzazione sull’AI per imprese e organizzazioni.</span></li>
+<li class="done"><b>2 agosto 2025 · modelli di uso generale</b><span>Entrano in applicazione gli obblighi per chi sviluppa o distribuisce grandi modelli linguistici e altri GPAI, inclusa la trasparenza sull’addestramento.</span></li>
+<li class="done"><b>27 luglio 2026 · adeguamento europeo</b><span>Entra in vigore il Digital Omnibus sull’AI, Regolamento (UE) 2026/1744, che ha aggiornato e spostato alcune scadenze senza eliminare gli obblighi.</span></li>
+<li class="done"><b>2 dicembre 2026 · contenuti sintetici</b><span>Termina il periodo transitorio per la marcatura dei contenuti generati dall’AI e per i nuovi divieti previsti dalla normativa aggiornata.</span></li>
+<li><b>2 dicembre 2027 · alto rischio, Allegato III</b><span>Si applicano gli obblighi ai sistemi ad alto impatto usati in ambiti come lavoro, istruzione, credito e forze dell’ordine.</span></li>
+<li><b>2 agosto 2028 · prodotti regolati, Allegato I</b><span>Si applicano gli obblighi ai sistemi ad alto rischio incorporati in prodotti già soggetti a una rigorosa normativa europea.</span></li>
+</ul>
+<div class="card"><span class="mono">Legge 132/2025 · dal 10 ottobre 2025</span>
+<h3 style="font-size:28px;margin:10px 0">La prima legge quadro nazionale in Europa</h3>
+<p>Principi di centralità della persona, trasparenza e sicurezza.</p>
+<p style="margin-top:8px">AgID e ACN come autorità di vigilanza, con Banca d’Italia, CONSOB e IVASS nei rispettivi settori.</p>
+<p style="margin-top:8px">Art. 4: minori. Art. 11: informativa ai lavoratori. Art. 13: i professionisti dichiarano l’uso dell’AI al cliente. Nuovo reato di deepfake illecito.</p>
+<p style="margin-top:8px;font-size:14px">Contenuto informativo, non consulenza legale.</p></div>
+</div>
+</div></section>
+
+<!-- SEZIONE 05: decalogo come checklist -->
+<section id="pratica"><div class="w">
+<span class="mono">05 · In pratica</span>
+<h2>Il decalogo dell’<em>uso consapevole</em></h2>
+<p class="lead">Spunta ciò che già fai.</p>
+<div class="chk">
+<label><input type="checkbox"><span>Verifico fatti, numeri, citazioni e riferimenti normativi.</span></label>
+<label><input type="checkbox"><span>Non inserisco dati sensibili senza sapere come vengono trattati.</span></label>
+<label><input type="checkbox"><span>Dichiaro l’uso dell’AI quando è rilevante.</span></label>
+<label><input type="checkbox"><span>Mi assumo la responsabilità dell’output che uso.</span></label>
+<label><input type="checkbox"><span>Mi chiedo chi potrebbe essere svantaggiato da una decisione assistita.</span></label>
+<label><input type="checkbox"><span>Rispetto copyright e licenze.</span></label>
+<label><input type="checkbox"><span>Diffido dei contenuti sintetici finché non verifico la fonte.</span></label>
+<label><input type="checkbox"><span>Con agenti e MCP applico il minimo privilegio.</span></label>
+<label><input type="checkbox"><span>Scelgo modello e lunghezza adatti al compito.</span></label>
+<label><input type="checkbox"><span>Coltivo la mia alfabetizzazione sull’AI.</span></label>
+</div>
+</div></section>
+
+<!-- SEZIONE 06: fonti e limiti della ricerca -->
+<section id="fonti"><div class="w">
+<span class="mono">06 · Fonti e limiti</span>
+<h2>Da dove arrivano le informazioni</h2>
+<ul style="padding-left:20px">
+<li>MCP: blog e changelog Anthropic su MCP 2026-07-28; Microsoft MCP Azure Security Guide; Linux Foundation (AAIF, 9 dicembre 2025); Cloud Security Alliance.</li>
+<li>LLM: TechTarget, arXiv 2602.00426, Manning, Understanding AI.</li>
+<li>AI Act e Digital Omnibus: Parlamento europeo, Orrick, Cooley, Legal 500, Commissione europea.</li>
+<li>Legge 132/2025: Normattiva, Senato, Il Sole 24 Ore, Bird &amp; Bird, CMS.</li>
+<li>Allucinazioni in tribunale: American Bar Association, Norton Rose Fulbright. Energia: IEA.</li>
+</ul>
+<p>Il settore cambia in fretta: ricontrolla specifiche e scadenze sulle fonti ufficiali. Le cifre su casi giudiziari sono prevalentemente statunitensi, e le spiegazioni tecniche semplificano molti dettagli.</p>
+</div></section>
+<!-- PIÈ DI PAGINA -->
+<footer><div class="w">Realizzato da Abbiati Andrea & Poli Federico &copy;</div></footer>
+
+<script>
+const parolePossibili = ["divano", "letto", "tetto", "pavimento", "frigorifero"];
+
+function scegliToken() {
+  const indiceParola = Math.floor(Math.random() * parolePossibili.length);
+  document.getElementById("out").textContent = parolePossibili[indiceParola];
+}
+
+document.getElementById("scegli-token").addEventListener("click", scegliToken);
+
+const themeToggle = document.getElementById("theme-toggle");
+
+function aggiornaTema(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === "dark";
+  themeToggle.textContent = isDark ? "☀" : "☾";
+  themeToggle.setAttribute("aria-label", isDark ? "Attiva tema chiaro" : "Attiva tema scuro");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.title = isDark ? "Passa al tema chiaro" : "Passa al tema scuro";
+  localStorage.setItem("theme", theme);
+}
+
+const temaIniziale = document.documentElement.dataset.theme ||
+  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+aggiornaTema(temaIniziale);
+
+themeToggle.addEventListener("click", () => {
+  aggiornaTema(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+</script>
+>>>>>>> Stashed changes
 </body>
 </html>
