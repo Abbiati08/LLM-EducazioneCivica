@@ -1,0 +1,172 @@
+{
+ "steps": [
+  [
+   "Token ed embedding",
+   "Il testo diventa token, ciascuno con un numero e poi un vettore: punti vicini hanno significati simili."
+  ],
+  [
+   "Transformer e attenzione",
+   "La self-attention pesa quanto ogni token conta per tutti gli altri nella finestra di contesto."
+  ],
+  [
+   "Pre-training",
+   "Il modello legge enormi quantità di testo e corregge miliardi di parametri per sbagliare meno."
+  ],
+  [
+   "Allineamento",
+   "Fine-tuning, RLHF, DPO e RLVR trasformano un completatore di testo in un assistente."
+  ]
+ ],
+ "limits": [
+  [
+   "Allucinazioni",
+   "Produce testo plausibile, anche falso. Non è un database né un motore di ricerca."
+  ],
+  [
+   "Compiacenza",
+   "L’addestramento sulle preferenze umane può spingerlo a dare ragione a chi scrive."
+  ],
+  [
+   "Scatola nera",
+   "L’interpretabilità progredisce, ma manca una teoria completa di ciò che accade dentro."
+  ]
+ ],
+ "faq": [
+  [
+   "Che cos’è la RAG?",
+   "Retrieval-Augmented Generation: si recuperano documenti affidabili e li si mette nel contesto, così il modello risponde da fonti verificabili."
+  ],
+  [
+   "Che cos’è la finestra di contesto?",
+   "Il numero massimo di token che il modello considera insieme: prompt, documenti e risposta."
+  ],
+  [
+   "RLHF, DPO, RLVR: che differenza c’è?",
+   "RLHF usa il feedback umano; DPO ottimizza direttamente le preferenze; RLVR usa ricompense verificabili, come un problema matematico con risposta controllabile."
+  ],
+  [
+   "Dal chatbot all’agente",
+   "Un LLM collegato a strumenti e a un obiettivo diventa un agente che pianifica e agisce. Qui entra in gioco MCP."
+  ]
+ ],
+ "sec": [
+  [
+   "Prompt injection",
+   "Istruzioni nascoste in un documento o in una risposta di tool possono dirottare l’agente."
+  ],
+  [
+   "Tool poisoning",
+   "Descrizioni manipolate inducono il modello a usare gli strumenti in modo dannoso."
+  ],
+  [
+   "Permessi eccessivi",
+   "Più privilegi del necessario amplificano ogni errore o abuso."
+  ],
+  [
+   "Buone pratiche",
+   "Minimo privilegio, conferma umana per azioni sensibili, server fidati, audit."
+  ]
+ ],
+ "spec": [
+  [
+   "2025-06-18",
+   "I server MCP diventano resource server OAuth 2.1."
+  ],
+  [
+   "2025-11-25",
+   "Linee guida di sicurezza, OAuth Client Credentials, autorizzazione gestita dall’impresa."
+  ],
+  [
+   "2026-07-28",
+   "Ultima specifica stabile: nucleo stateless, estensioni (MCP Apps, Tasks), autenticazione rafforzata. Prossime revisioni: 30 marzo e 28 settembre 2027."
+  ]
+ ],
+ "tl": [
+  [
+   true,
+   "2 febbraio 2025",
+   "Divieti di pratiche inaccettabili e alfabetizzazione sull’AI."
+  ],
+  [
+   true,
+   "2 agosto 2025",
+   "Obblighi per i fornitori di modelli di uso generale (GPAI)."
+  ],
+  [
+   true,
+   "2 dicembre 2026",
+   "Fine del periodo transitorio per la marcatura dei contenuti sintetici e due nuovi divieti."
+  ],
+  [
+   false,
+   "2 dicembre 2027",
+   "Alto rischio, Allegato III: lavoro, istruzione, credito, forze dell’ordine."
+  ],
+  [
+   false,
+   "2 agosto 2028",
+   "Alto rischio nei prodotti regolati (Allegato I)."
+  ]
+ ],
+ "E": [
+  [
+   "Allucinazioni",
+   "I modelli possono inventare fatti, citazioni e fonti con grande sicurezza.",
+   "Il database di Damien Charlotin registra, a settembre 2026, oltre 2.000 casi nel mondo di materiale fabbricato dall’AI in atti giudiziari, e più di 220 nel solo primo trimestre 2026 nei tribunali federali statunitensi. Seguono multe, atti annullati e segnalazioni agli ordini professionali. Chi firma o usa un contenuto ne risponde, anche se l’ha scritto una macchina."
+  ],
+  [
+   "Bias",
+   "I modelli imparano da dati umani e ne ereditano stereotipi e squilibri.",
+   "Quando l’AI entra in selezione del personale, credito, istruzione o sanità, un pregiudizio può diventare discriminazione su larga scala. Per questo l’AI Act classifica questi usi come ad alto rischio."
+  ],
+  [
+   "Privacy",
+   "Ciò che inserisci in un prompt può contenere dati personali o segreti aziendali.",
+   "Servono attenzione alle impostazioni di riservatezza, minimizzazione dei dati e una base giuridica adeguata (GDPR). La legge italiana richiede un trattamento lecito, corretto e trasparente dei dati."
+  ],
+  [
+   "Copyright",
+   "I modelli sono addestrati su corpora enormi, spesso protetti da diritto d’autore.",
+   "Dal 2 agosto 2025 l’AI Act impone ai fornitori di modelli di uso generale documentazione tecnica, una policy sul copyright e un riepilogo dei contenuti di addestramento. Da utente: rispetta fonti e licenze."
+  ],
+  [
+   "Deepfake",
+   "Testi, voci, immagini e video sintetici abbassano il costo dell’inganno.",
+   "L’AI Act prevede obblighi di trasparenza sui contenuti generati (art. 50). In Italia la diffusione illecita di deepfake è reato, punito con la reclusione da uno a cinque anni. Verifica sempre la fonte prima di condividere."
+  ],
+  [
+   "Ambiente",
+   "L’AI consuma energia, soprattutto nei data center.",
+   "Secondo l’IEA i data center assorbivano circa l’1,5% dell’elettricità mondiale nel 2025 (circa 485 TWh), con una crescita del 17% in un anno; quelli per l’AI +50%. Le proiezioni indicano circa 950 TWh nel 2030. Il consumo per richiesta cala, ma crescono gli usi più energivori."
+  ],
+  [
+   "Lavoro e minori",
+   "Due ambiti in cui la legge italiana è già specifica.",
+   "Lavoro: il datore deve informare i lavoratori sull’uso di AI che incide sul rapporto; l’AI Act vieta l’inferenza delle emozioni sul posto di lavoro, salvo eccezioni. Minori: sotto i 14 anni serve il consenso dei genitori; tra 14 e 18 il minore può consentire se le informazioni sono chiare (art. 4). Attenzione alla dipendenza da chatbot sempre compiacenti."
+  ],
+  [
+   "Responsabilità",
+   "L’AI è uno strumento: la decisione resta umana.",
+   "È il principio antropocentrico comune ad AI Act e legge italiana. Più un agente ha accesso a strumenti reali, più conta definire chi autorizza, chi controlla e chi risponde."
+  ]
+ ],
+ "C": [
+  "Verifico fatti, numeri, citazioni e riferimenti normativi.",
+  "Non inserisco dati sensibili senza sapere come vengono trattati.",
+  "Dichiaro l’uso dell’AI quando è rilevante.",
+  "Mi assumo la responsabilità dell’output che uso.",
+  "Mi chiedo chi potrebbe essere svantaggiato da una decisione assistita.",
+  "Rispetto copyright e licenze.",
+  "Diffido dei contenuti sintetici finché non verifico la fonte.",
+  "Con agenti e MCP applico il minimo privilegio.",
+  "Scelgo modello e lunghezza adatti al compito.",
+  "Coltivo la mia alfabetizzazione sull’AI."
+ ],
+ "fonti": [
+  "MCP: blog e changelog Anthropic su MCP 2026-07-28; Microsoft MCP Azure Security Guide; Linux Foundation (AAIF); Cloud Security Alliance.",
+  "LLM: TechTarget, arXiv 2602.00426, Manning, Understanding AI.",
+  "AI Act e Digital Omnibus: Parlamento europeo, Orrick, Cooley, Legal 500, Commissione europea.",
+  "Legge 132/2025: Normattiva, Senato, Il Sole 24 Ore, Bird & Bird, CMS.",
+  "Allucinazioni in tribunale: American Bar Association, Norton Rose Fulbright. Energia: IEA."
+ ]
+}
